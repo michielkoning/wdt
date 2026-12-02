@@ -18,23 +18,45 @@ export const ShowsSchema = z.object({
       }).default({
         'wp:featuredmedia': [],
       }),
-      acf: z.object({ banner: z.literal(false).or(acfImageSchema)
-        .transform((val) => {
-          if (val === false) {
-            return undefined
-          }
-          return val
-        }),
-      dates: z.literal(false).or(z.array(z.object({
-        date: z.string(),
-      })))
-        .transform((val) => {
+      acf:
+        z.object({ banner: z.literal(false).or(acfImageSchema)
+          .transform((val) => {
+            if (val === false) {
+              return undefined
+            }
+            return val
+          }),
+
+        acts: z.literal(false).or(z.array(
+          z.object({
+            title: z.string(),
+            content: z.string(),
+            authors: z.preprocess(val => val === false ? [] : val, z.array(z.object({
+              term_id: z.number(),
+              name: z.string(),
+            }).transform((val) => {
+              return {
+                value: val.term_id,
+                title: val.name,
+              }
+            }))),
+          }),
+        )).transform((val) => {
           if (val === false) {
             return []
           }
-          return val
+          return val.map(act => act.title)
         }),
-      }),
+        dates: z.literal(false).or(z.array(z.object({
+          date: z.string(),
+        })))
+          .transform((val) => {
+            if (val === false) {
+              return []
+            }
+            return val
+          }),
+        }),
     }),
   ).transform(val => val.map((item): ShowListItem => {
     return {
@@ -45,7 +67,7 @@ export const ShowsSchema = z.object({
       image: getFeaturedImage(item._embedded['wp:featuredmedia']),
       banner: item.acf.banner,
       dates: item.acf.dates.map(item => item.date),
-
+      acts: item.acf.acts,
     }
   })),
 })

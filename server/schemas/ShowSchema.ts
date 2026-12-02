@@ -54,16 +54,16 @@ export const ShowSchema = z.array(
       acts: z.literal(false).or(z.array(
         z.object({
           title: z.string(),
-          // content: z.string(),
-          // authors: z.preprocess(val => val === false ? [] : val, z.array(z.object({
-          //   term_id: z.number(),
-          //   name: z.string(),
-          // }).transform((val) => {
-          //   return {
-          //     value: val.term_id,
-          //     title: val.name,
-          //   }
-          // }))),
+          content: z.string(),
+          authors: z.preprocess(val => val === false ? [] : val, z.array(z.object({
+            term_id: z.number(),
+            name: z.string(),
+          }).transform((val) => {
+            return {
+              value: val.term_id,
+              title: val.name,
+            }
+          }))),
         }),
       )).transform((val) => {
         if (val === false) {

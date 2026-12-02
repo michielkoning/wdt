@@ -34,9 +34,9 @@ export default defineNuxtConfig({
         {
           rel: 'alternate',
           type: 'application/atom+xml',
-          title: "RSS Shows",
-          href: 'https://www.wdttoneel.nl/feeds/shows.xml'
-        }
+          title: 'RSS Shows',
+          href: 'https://www.wdttoneel.nl/feeds/shows.xml',
+        },
       ],
       meta: [
         {
@@ -78,15 +78,11 @@ export default defineNuxtConfig({
     viewTransition: true,
   },
   compatibilityDate: '2065-07-15',
-  routeRules: {
-    '/feed/*.xml': {
-      prerender: true
-    },
-  },
   nitro: {
-  
+
     prerender: {
       crawlLinks: false,
+      routes: ['/feeds/shows.xml'],
     },
     devStorage: {
       cache: {

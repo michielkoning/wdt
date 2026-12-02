@@ -24,6 +24,7 @@ export type Show = ShowBase & {
 
 export type ShowListItem = ShowBase & {
   slug: string
+  acts: string[]
 }
 
 export type ShowList = {

@@ -97,6 +97,11 @@ const imageViewTransitioName = computed(() => {
           class="text"
           v-html="data.content"
         />
+
+        <acts-list
+          v-if="data.acts.length"
+          :acts="data.acts"
+        />
       </center-wrapper>
     </block-wrapper>
     <div class="secondary">

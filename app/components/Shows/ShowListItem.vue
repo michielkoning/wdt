@@ -35,6 +35,14 @@ const imageViewTransitioName = computed(() => {
     >
       {{ title }}
     </nuxt-link-locale>
+    <ul v-if="acts">
+      <li
+        v-for="act in acts"
+        :key="act"
+      >
+        {{ act }}
+      </li>
+    </ul>
   </clickable-wrapper>
 </template>
 
@@ -68,5 +76,9 @@ li {
     block-size: 100%;
     object-fit: cover;
   }
+}
+
+ul {
+  list-style: none outside;
 }
 </style>
