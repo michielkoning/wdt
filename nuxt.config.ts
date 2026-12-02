@@ -78,20 +78,13 @@ export default defineNuxtConfig({
     viewTransition: true,
   },
   compatibilityDate: '2065-07-15',
+  routeRules: {
+    '/feed/*.xml': {
+      prerender: true
+    },
+  },
   nitro: {
-    // routeRules: {
-    //   '/**': {
-    //     isr: 60 * 60,
-    //   },
-    //   '/api': {
-    //     isr: false,
-    //   },
-    // },
-    // preset: 'netlify',
-    // prerender: {
-    //   interval: 3000,
-    //   concurrency: 5,
-    // },
+  
     prerender: {
       crawlLinks: false,
     },
