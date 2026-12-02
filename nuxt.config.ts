@@ -21,6 +21,7 @@ export default defineNuxtConfig({
     '~/components/Shared',
     '~/components/Wrappers',
   ],
+
   devtools: {
     enabled: true,
   },
@@ -76,6 +77,7 @@ export default defineNuxtConfig({
   },
   experimental: {
     viewTransition: true,
+    webmcp: true,
   },
   compatibilityDate: '2065-07-15',
   nitro: {
