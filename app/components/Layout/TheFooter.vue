@@ -25,7 +25,7 @@ const body = encodeURI('Ik wil me graag inschrijven voor de nieuwsbrief van WDT.
           <h2>Meespelen bij WDT?</h2>
           <div>
             <app-button
-              title="Over bij WDT"
+              title="Meer weten over WDT"
               theme="secondary"
               to="/over-wdt"
               class="btn"
@@ -37,7 +37,16 @@ const body = encodeURI('Ik wil me graag inschrijven voor de nieuwsbrief van WDT.
         </li>
         <li>
           Contact<br>
-          <a href="mailto:info@wdttoneel.nl">info@wdttoneel.nl</a>
+          <a
+            href="mailto:info@wdttoneel.nl"
+            class="link"
+          >info@wdttoneel.nl</a>
+
+          Voor leden<br>
+          <a
+            href="mailto:info@wdttoneel.nl"
+            class="link"
+          >Ledenpagina</a>
         </li>
       </ol>
     </center-wrapper>
@@ -53,6 +62,8 @@ footer {
 }
 
 .link {
+  display: block;
+  margin-block-end: var(--spacing-4);
   color: currentcolor;
 }
 

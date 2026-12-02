@@ -36,7 +36,7 @@ defineProps<PostListItem>()
           >
             {{ title }}
           </nuxt-link-locale>
-        </h3>a
+        </h3>
         <nuxt-time
           class="date"
           :datetime="new Date(date)"
@@ -124,6 +124,7 @@ li {
   padding-block-end: var(--spacing-4);
   color: var(--color-black);
   background-color: var(--color-white);
+  border-radius: 0.25em;
 
   @container achive-list (width > 32em) {
     display: grid;

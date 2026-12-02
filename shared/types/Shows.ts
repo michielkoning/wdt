@@ -1,27 +1,28 @@
 import type { Image } from './Image'
 import type { Taxonomy } from './Taxonomy'
 import type { Comment } from './Comment'
+import type { Act } from './Act'
 
-export type Show = {
+type ShowBase = {
   id: number
   title: string
   excerpt: string
-  content: string
+  dates: string[]
   image?: Image
   banner?: Image
+}
+
+export type Show = ShowBase & {
+  content: string
   directors: Taxonomy[]
   authors: Taxonomy[]
   gallery: Image[]
   comments: Comment[]
-  dates: string[]
   ticketsUrl?: string
+  acts: Act[]
 }
 
-export type ShowListItem = {
-  id: number
-  title: string
-  image?: Image
-  banner?: Image
+export type ShowListItem = ShowBase & {
   slug: string
 }
 

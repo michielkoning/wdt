@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { acfImageSchema, ImageSchema } from '~~/shared/schemas/ImageSchema'
+import type { Show } from '~~/shared/types/Shows'
 
 export const ShowSchema = z.array(
   z.object({
@@ -50,6 +51,26 @@ export const ShowSchema = z.array(
           return val
         }),
 
+      acts: z.literal(false).or(z.array(
+        z.object({
+          title: z.string(),
+          // content: z.string(),
+          // authors: z.preprocess(val => val === false ? [] : val, z.array(z.object({
+          //   term_id: z.number(),
+          //   name: z.string(),
+          // }).transform((val) => {
+          //   return {
+          //     value: val.term_id,
+          //     title: val.name,
+          //   }
+          // }))),
+        }),
+      )).transform((val) => {
+        if (val === false) {
+          return []
+        }
+        return val
+      }),
       dates: z.literal(false).or(z.array(z.object({
         date: z.string(),
       })))
@@ -76,7 +97,7 @@ export const ShowSchema = z.array(
           return val
         }),
     }),
-  }).transform((item) => {
+  }).transform((item): Show => {
     return {
       id: item.id,
       title: item.title,
@@ -89,6 +110,7 @@ export const ShowSchema = z.array(
           title: taxonomy.name,
         }
       }),
+      acts: item.acf.acts,
       authors: item._embedded['wp:term'].filter(item => item.taxonomy === 'author').map((taxonomy) => {
         return {
           value: taxonomy.id,

@@ -74,7 +74,7 @@ const data: Activity[] = [{
 ul {
   @mixin list-reset;
 
-  border-block-start: 2px solid var(--color-subtle);
+  border-block: 1px solid var(--color-black);
 }
 
 li {

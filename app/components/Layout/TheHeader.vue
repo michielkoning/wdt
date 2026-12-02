@@ -140,6 +140,19 @@ onUnmounted(() => {
                 Geschiedenis
               </nuxt-link-locale>
             </li>
+            <li>
+              <nuxt-link-locale
+                :to="{
+                  name: 'page',
+                  params: {
+                    slug: 'contact',
+                  },
+                }"
+                @click="closePopover"
+              >
+                Contact
+              </nuxt-link-locale>
+            </li>
           </ol>
         </nav>
       </div>

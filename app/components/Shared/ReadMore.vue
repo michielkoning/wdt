@@ -16,6 +16,7 @@ span {
   text-decoration: none;
   cursor: pointer;
   background-color: transparent;
+  border-radius: 0.25em;
   box-shadow: 0 0 0 1px currentcolor;
   transition: background-color var(--transition);
 
