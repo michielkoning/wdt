@@ -30,6 +30,14 @@ export default defineNuxtConfig({
       // types: ['slide'],
     },
     head: {
+      link: [
+        {
+          rel: 'alternate',
+          type: 'application/atom+xml',
+          title: "RSS Shows",
+          href: 'https://www.wdttoneel.nl/feeds/shows.xml'
+        }
+      ],
       meta: [
         {
           name: 'viewport',
