@@ -1,8 +1,3 @@
-import type { Image } from './Image'
-import type { Taxonomy } from './Taxonomy'
-import type { Comment } from './Comment'
-import type { Act } from './Act'
-
 type ShowBase = {
   id: number
   title: string
@@ -17,7 +12,7 @@ export type Show = ShowBase & {
   directors: Taxonomy[]
   authors: Taxonomy[]
   gallery: Image[]
-  comments: Comment[]
+  comments: ShowComment[]
   ticketsUrl?: string
   acts: Act[]
 }

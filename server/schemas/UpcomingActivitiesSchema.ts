@@ -1,5 +1,4 @@
 import { z } from 'zod'
-import type { Activity } from '~~/shared/types/Activity'
 
 export const UpcomingActivitiesSchema = z.array(
   z.object({

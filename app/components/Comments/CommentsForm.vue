@@ -1,5 +1,4 @@
 <script lang="ts" setup>
-import { toTypedSchema } from '@vee-validate/zod'
 import { AppForm, FormFieldset, TextField, TextareaField } from '@m11g/library'
 
 import z from 'zod'

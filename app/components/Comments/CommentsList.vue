@@ -1,10 +1,8 @@
 <script lang="ts" setup>
-import type { Comment } from '#imports'
-
 defineProps<{
   id: number
   title: string
-  comments: Comment[]
+  comments: ShowComment[]
 }>()
 </script>
 

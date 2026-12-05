@@ -1,5 +1,3 @@
-import type { Image } from './Image'
-
 export type PostListItem = {
   id: number
   title: string

@@ -1,6 +1,5 @@
 import { z } from 'zod'
 import { acfImageSchema, ImageSchema } from '~~/shared/schemas/ImageSchema'
-import type { Show } from '~~/shared/types/Shows'
 
 export const ShowSchema = z.array(
   z.object({
