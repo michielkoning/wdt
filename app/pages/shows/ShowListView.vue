@@ -2,7 +2,6 @@
 import { AppPagination, CenterWrapper } from '@m11g/library'
 
 import z from 'zod'
-import { ShowsSchema } from '~~/server/schemas/ShowsSchema'
 
 definePageMeta({
   name: 'shows',
@@ -43,29 +42,13 @@ useSeoMeta({
 })
 const { start, finish } = useLoadingIndicator()
 
-const keys = computed(() => {
-  return `search:${search.value}_page:${page.value}directors:${directors.value}_authors:${authors.value}`
-})
-
-const { data, execute } = await useAsyncData(keys, async () => {
-  const url = getUrl({
-    page: page.value as number,
-    search: search.value,
-    directors: directors.value ? [directors.value] as number[] : undefined,
-    authors: authors.value ? [authors.value] as number[] : undefined,
-    pageSize: 12,
-    image: true,
-    type: 'shows',
-    parent: 0,
-    fields: ['title', 'slug', 'excerpt', 'acf'],
-  })
-
-  const response = await $fetch.raw(url)
-
-  return parseData({
-    items: response._data,
-    totalPages: response.headers.get('X-WP-TotalPages'),
-  }, ShowsSchema)
+const { data, execute } = await useFetch('/api/shows', {
+  query: {
+    page,
+    search,
+    directors,
+    authors,
+  },
 })
 
 watch([search, directors, authors], async () => {
