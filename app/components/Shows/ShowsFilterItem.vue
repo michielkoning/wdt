@@ -16,6 +16,11 @@ const baseOption = {
   title: '',
   value: 0,
 }
+
+const toolParamDescriptions = {
+  directors: 'Select a director to show only productions they directed.',
+  authors: 'Select an author to show only productions credited to them.',
+}
 </script>
 
 <template>
@@ -23,6 +28,7 @@ const baseOption = {
     v-if="data"
     :title="$t(type)"
     :name="type"
+    :toolparamdescription="toolParamDescriptions[type]"
     :options="[baseOption, ...data]"
   />
 </template>

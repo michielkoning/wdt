@@ -44,6 +44,8 @@ const onSubmit = handleSubmit(async () => {
     :errors
     :success-text="$t('form.success')"
     button-title="Reactie plaatsen"
+    toolname="add_show_comment"
+    tooldescription="Post a comment on the show on this page. Enter your name, email address, and comment."
     method="POST"
     :status
     @submit-form="onSubmit"
@@ -57,6 +59,7 @@ const onSubmit = handleSubmit(async () => {
         <text-field
           autocomplete="name"
           name="name"
+          toolparamdescription="The name of the person posting the comment."
           :title="$t('form.name')"
         />
       </div>
@@ -65,6 +68,7 @@ const onSubmit = handleSubmit(async () => {
           name="email"
           type="email"
           autocomplete="email"
+          toolparamdescription="The email address of the person posting the comment."
           :title="$t('form.email')"
         />
       </div>
@@ -73,6 +77,7 @@ const onSubmit = handleSubmit(async () => {
           name="comment"
           type="comment"
           rows="4"
+          toolparamdescription="The text of the comment about the show."
           :title="$t('form.comment')"
         />
       </div>

@@ -9,6 +9,7 @@ import { SearchField } from '@m11g/library'
         <search-field
           :title="$t('search')"
           name="search"
+          toolparamdescription="Search the show archive using a keyword."
         />
       </div>
       <shows-filter-item
