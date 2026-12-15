@@ -1,0 +1,24 @@
+# WDT Toneel frontend
+
+## Scope and layout
+
+- This repository is the Dutch-language WDT Toneel site. It uses Nuxt, Vue, TypeScript, and Zod. WordPress supplies content through its REST API, including ACF data for productions.
+- Keep frontend changes in this repository. The WordPress backend is in the sibling `../backend/` directory. Coordinate changes to the WordPress API, plugins, or configuration when a frontend change depends on them.
+- Use `app/pages/` for pages, `app/components/` for UI, `app/composables/` for reusable app logic, and `app/assets/css/` for site styles. Dutch translations live in `i18n/locales/nl.json`.
+- Use `server/api/` for Nitro endpoints, `server/schemas/` for parsing upstream payloads, and `server/utils/` for server helpers. Put contracts used by both the app and server under `shared/`. The RSS feed lives under `server/routes/`.
+
+## Implementation
+
+- Follow the nearby Vue `<script setup lang="ts">` and kebab-case template conventions. Reuse existing wrappers, components from `@m11g/library`, CSS custom properties, and media queries.
+- Use Nuxt auto-imports where available in the file's scope. Keep explicit imports for dependencies outside that scope and use names that avoid collisions with DOM types.
+- Write visitor-facing copy in Dutch. For WebMCP forms, follow the current English convention for `tooldescription` and `toolparamdescription`, and keep `toolname` stable when editing copy.
+- Validate request inputs and WordPress payloads with Zod at the server boundary. Preserve existing API URLs, response shapes, and filter behavior when changing internals. For new schema-derived API contracts, infer types from the response schema and use that same schema for OpenAPI when needed.
+- Keep WordPress credentials server-side. For password-protected pages, send passwords from the browser in a POST body and let WordPress verify them. Keep passwords out of logs and protected content out of prerendered payloads and shared caches. Use an uncached response with `Cache-Control: no-store` for unlocked content.
+
+## Local checks
+
+- Use pnpm and the checked-in lockfile. Start local development with `pnpm dev`. Set `NUXT_PUBLIC_API_URL` to the WordPress base URL with a trailing slash. The local backend is typically `http://wdt.local/`.
+- Run `pnpm exec nuxt prepare` if generated Nuxt types are missing or stale. For a scoped type check, run `pnpm exec vue-tsc --noEmit -p .nuxt/tsconfig.app.json`, or use the matching `server`, `shared`, or `node` config for the code touched.
+- Run `pnpm exec eslint <changed files>` and Stylelint on changed CSS or Vue styles when applicable. The package lint scripts run with `--fix`, so prefer targeted commands when checking a small change.
+- Check the affected page or endpoint when changing routes, data fetching, or caching. Use `pnpm build` for production integration checks when WordPress is reachable. Check `netlify.toml` for the deployment command and publish directory.
+- Keep generated files and local credentials out of commits, including `.nuxt/`, `.output/`, `dist/`, and `.env`.
