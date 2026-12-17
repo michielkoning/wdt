@@ -6,7 +6,7 @@ const props = withDefaults(
     lazy?: boolean
   }>(),
   {
-    sizes: '100vw"',
+    sizes: '100vw',
     lazy: true,
   },
 )
@@ -21,6 +21,7 @@ const loading = computed(() => {
 <template>
   <img
     :srcset="image.srcset"
+    :sizes="sizes"
     :alt="image.alt ? image.alt : ''"
     :loading="loading ? 'lazy' : undefined"
     :src="image.src"

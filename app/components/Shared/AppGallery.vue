@@ -21,6 +21,7 @@ const imageIds = computed(() => {
       >
         <app-image
           :image="image"
+          sizes="min(1115px, calc(100vw - 35px))"
           class="image"
         />
       </template>

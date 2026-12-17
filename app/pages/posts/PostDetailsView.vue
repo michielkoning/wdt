@@ -32,6 +32,7 @@ useSeoMeta({
           <app-image
             v-if="data.image"
             :image="data.image"
+            sizes="(min-width: 768px) min(365px, calc(33vw - 15px)), calc(100vw - 35px)"
             class="featured-image"
           />
           <div>

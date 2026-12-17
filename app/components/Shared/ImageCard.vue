@@ -2,6 +2,7 @@
 defineProps<{
   banner?: Image
   image?: Image
+  sizes: string
 }>()
 </script>
 
@@ -10,6 +11,7 @@ defineProps<{
     <app-image
       v-if="banner"
       :image="banner"
+      :sizes="sizes"
       :loading="false"
       class="image-sm featured-image"
     />
@@ -17,6 +19,7 @@ defineProps<{
       v-if="image"
       :loading="false"
       :image="image"
+      :sizes="sizes"
       class="image-md featured-image"
     />
   </div>

@@ -3,7 +3,7 @@ import {
   ClickableWrapper,
 } from '@m11g/library'
 
-defineProps<PostListItem>()
+defineProps<PostListItem & { imageSizes: string }>()
 </script>
 
 <template>
@@ -20,6 +20,7 @@ defineProps<PostListItem>()
         <app-image
           v-if="image"
           :image="image"
+          :sizes="imageSizes"
           class="image featured-image"
         />
       </div>

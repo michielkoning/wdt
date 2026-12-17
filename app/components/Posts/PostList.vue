@@ -12,6 +12,13 @@ const props = withDefaults(defineProps<{
   excludeId: undefined,
 })
 
+const imageSizes = computed(() => {
+  if (props.variant === 'latest') {
+    return '(min-width: 935px) min(360px, calc(33vw - 25px)), (min-width: 630px) calc(50vw - 25px), calc(100vw - 35px)'
+  }
+  return '(min-width: 615px) 250px, calc(100vw - 35px)'
+})
+
 const route = useRoute()
 const page = computed(() => route.query.page)
 
@@ -54,6 +61,7 @@ const title = computed(() => {
             v-for="post in data.items"
             :key="post.id"
             v-bind="post"
+            :image-sizes="imageSizes"
           />
         </ul>
         <app-pagination

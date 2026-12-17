@@ -21,6 +21,7 @@ defineProps<{
         <app-image
           :id="`image-${image.id}`"
           :image="image"
+          sizes="min(1110px, calc(100vw - 75px))"
           class="image"
           :lazy="false"
         />

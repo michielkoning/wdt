@@ -13,6 +13,7 @@ defineProps<{
         v-if="page.image"
         :lazy="false"
         :image="page.image"
+        sizes="min(1730px, 100vw)"
         class="featured-image"
       />
     </div>

@@ -23,6 +23,7 @@ const { data } = await useFetch('/api/upcomingShow')
             v-if="data.image"
             :image="data.image"
             :banner="data.banner"
+            sizes="(min-width: 768px) min(365px, calc(33vw - 15px)), calc(100vw - 35px)"
           />
 
           <div>

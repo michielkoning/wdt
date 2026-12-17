@@ -23,6 +23,7 @@ const imageViewTransitioName = computed(() => {
     <image-card
       class="image-wrapper"
       :image="image"
+      sizes="(min-width: 955px) min(265px, calc(25vw - 25px)), (min-width: 720px) calc(33vw - 25px), (min-width: 430px) calc(50vw - 25px), calc(100vw - 35px)"
     />
 
     <nuxt-link-locale
