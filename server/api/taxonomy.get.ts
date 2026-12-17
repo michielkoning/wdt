@@ -16,6 +16,7 @@ export default defineCachedEventHandler(async (event): Promise<Taxonomy[]> => {
   const url = getUrl({
     type: query.data.type,
     fields: ['name'],
+    pageSize: 99,
   })
 
   const response = await $fetch(url)
