@@ -120,7 +120,6 @@ const imageViewTransitioName = computed(() => {
       </div>
       <center-wrapper>
         <comments-list
-          v-if="data.comments.length"
           :id="data.id"
           :title="data.title"
           :comments="data.comments"
@@ -136,6 +135,7 @@ const imageViewTransitioName = computed(() => {
           :src="data.ticketsUrl"
           width="100%"
           height="1400"
+          loading="lazy"
           frameborder="0"
         />
       </app-dialog>

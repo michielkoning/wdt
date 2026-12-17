@@ -86,8 +86,8 @@ export default defineNuxtConfig({
     },
     devStorage: {
       cache: {
-        // driver: 'null',
-        driver: 'fs',
+        driver: 'null',
+        // driver: 'fs',
         base: './.nuxt/cache',
       },
     },
