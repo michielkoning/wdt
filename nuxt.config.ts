@@ -10,6 +10,7 @@ export default defineNuxtConfig({
     '@nuxt/fonts',
     '@nuxt/icon',
     '@vee-validate/nuxt',
+    '@vite-pwa/nuxt',
   ],
   components: [
     '~/components/Activities',
@@ -21,7 +22,6 @@ export default defineNuxtConfig({
     '~/components/Shared',
     '~/components/Wrappers',
   ],
-
   devtools: {
     enabled: true,
   },
@@ -270,6 +270,23 @@ export default defineNuxtConfig({
   },
   icon: {
     mode: 'svg',
+  },
+  pwa: {
+    manifest: {
+      background_color: '#18181b',
+      theme_color: '#ffea0d',
+      categories: ['entertainment'],
+      lang: 'nl',
+      name: 'Toneelvereniging WDT',
+      orientation: 'portrait-primary',
+      description: 'Toneelvereniging WDT is de oudste algemene toneelvereniging van Wageningen en werd in 1908 opgericht als Wageningse Dilettanten Toneelvereniging. WDT is een eigenzinnige en kleine amateurvereniging met spelers variërend tussen de 19 en 75 jaar. Samen op een plezierige manier theater van goede kwaliteit maken, staat voorop.',
+      short_name: 'WDT',
+      edge_side_panel: {
+        preferred_width: 320,
+      },
+      dir: 'ltr',
+      start_url: '/',
+    },
   },
   stylelint: {
     lintOnStart: true,
