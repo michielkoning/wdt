@@ -276,28 +276,31 @@ export default defineNuxtConfig({
     generateSW: {
       clientsClaim: true,
       globPatterns: [
-        '**/index.html',
+        'index.html',
         '_nuxt/**/*.{js,css,woff,woff2,svg,png,webp}',
         '_i18n/**/messages.json',
-        'images/**/*.{svg,png}',
         'favicon.ico',
       ],
-      // Nuxt adds the prerendered payloads and app manifest to the precache.
+      // Nuxt appends a payload glob. A custom transform replaces its homepage
+      // rewrite too, so keep / and revision the unhashed build manifest.
+      dontCacheBustURLsMatching: /^_nuxt\/(?!builds\/latest\.json$)/,
+      manifestTransforms: [
+        entries => ({
+          manifest: entries
+            .filter(entry => !entry.url.endsWith('_payload.json'))
+            .map(entry => entry.url === 'index.html' ? { ...entry, url: '/' } : entry),
+          warnings: [],
+        }),
+      ],
       ignoreURLParametersMatching: [/^_b$/, /^utm_/, /^fbclid$/],
-      urlManipulation: ({ url }) => {
-        // The PWA module stores prerendered pages without a trailing slash.
-        if (url.pathname === '/' || !url.pathname.endsWith('/')) return []
-        const page = new URL(url)
-        page.pathname = page.pathname.slice(0, -1)
-        return [page]
-      },
       navigateFallback: null,
       runtimeCaching: [
         {
-          // Only public read endpoints may fall back to previously fetched data.
+          // Only public payloads and read endpoints may fall back to previously fetched data.
           urlPattern: ({ request, sameOrigin, url }) =>
             sameOrigin && !request.headers.has('authorization')
-            && /^\/api\/(activities|pages?|posts?|shows?|taxonomy|upcomingActivities|upcomingShows?)\/?$/.test(url.pathname),
+            && (url.pathname.endsWith('/_payload.json')
+              || /^\/api\/(activities|pages?|posts?|shows?|taxonomy|upcomingActivities|upcomingShows?)\/?$/.test(url.pathname)),
           method: 'GET',
           handler: 'NetworkFirst',
           options: {
@@ -333,9 +336,30 @@ export default defineNuxtConfig({
         },
         {
           urlPattern: ({ request, sameOrigin, url }) =>
-            sameOrigin && request.mode === 'navigate' && !url.pathname.startsWith('/api/'),
-          handler: 'NetworkOnly',
-          options: { precacheFallback: { fallbackURL: '/offline' } },
+            sameOrigin && request.mode === 'navigate' && !request.headers.has('authorization')
+            && !url.pathname.startsWith('/api/'),
+          handler: 'NetworkFirst',
+          options: {
+            cacheName: 'wdt-pages',
+            expiration: {
+              maxEntries: 100,
+              maxAgeSeconds: 24 * 60 * 60,
+              purgeOnQuotaError: true,
+            },
+            plugins: [{
+              cacheWillUpdate: async ({ response }) => {
+                const policy = response.headers.get('cache-control') || ''
+                if (response.status !== 200 || /private|no-store/i.test(policy)) return null
+                return response.headers.get('content-type')?.includes('text/html') ? response : null
+              },
+              handlerDidError: async () => new Response(
+                '<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
+                + '<title>Je bent offline | WDT</title><main><h1>Je bent offline</h1>'
+                + '<a href="">Opnieuw proberen</a> · <a href="/">Naar de startpagina van WDT</a></main></html>',
+                { headers: { 'Content-Type': 'text/html; charset=utf-8' } },
+              ),
+            }],
+          },
         },
       ],
     },
