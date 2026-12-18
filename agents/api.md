@@ -1,0 +1,11 @@
+# Nitro and WordPress
+
+Follow a field from request to consumer before changing its shape. The production list is a useful example.
+
+1. [shows.get.ts](../server/api/shows.get.ts) validates the query. Preserve the default page, scalar and array taxonomy filters, and the zero value used to clear a single selection.
+2. [getUrl.ts](../server/utils/getUrl.ts) builds the WordPress request. Check the endpoint's field selection and embedding options when adding data. Keep access to response headers when pagination depends on `X-WP-TotalPages`.
+3. [parseData.ts](../server/utils/parseData.ts) applies [ShowsSchema.ts](../server/schemas/ShowsSchema.ts). Normalize WordPress values here. For example, ACF can return `false` for an empty banner or dates field. The list returns an absent banner and an empty dates array in those cases.
+4. Check [shared show types](../shared/types/Shows.ts) and consumers. List items contain act titles while detail records contain full acts. Review [ShowSchema.ts](../server/schemas/ShowSchema.ts) separately. Reuse [image schemas](../shared/schemas/ImageSchema.ts) for media.
+5. Check both the [list view](../app/pages/shows/ShowListView.vue) and the [RSS handler](../server/routes/feeds/shows.xml.ts) when fields they use change. Review the upcoming show endpoints if the same ACF field is used there.
+
+Test a populated response, an empty result and invalid input. For cached handlers, repeat requests with different query values and check that each returns the right data. See [delivery](delivery.md) for other caches.

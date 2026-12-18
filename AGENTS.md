@@ -1,5 +1,26 @@
 # WDT Toneel frontend
 
+## Token efficiency
+
+- Default to direct execution without delegation.
+- Use specialists only for independently verifiable work.
+- Use the smallest sufficient model and reasoning effort.
+- Prefer targeted file reads and concise command output.
+- Avoid rereading unchanged files and instructions.
+- Run targeted checks during implementation.
+- Run expensive integration checks once per completed feature unless intermediate verification is necessary.
+- Avoid duplicate verification across agents.
+- Keep progress updates and final reports concise.
+- Recommend a fresh session when the task changes substantially.
+
+## Task guides
+
+Read the relevant guides before editing. Follow more than one when a change crosses layers.
+
+- [Pages and components](agents/app.md) covers Dutch routes, UI, styling and filters.
+- [Nitro and WordPress](agents/api.md) traces requests, ACF transformations, shared types and RSS consumers.
+- [Prerendering, caching and deployment](agents/delivery.md) covers build routes, Nitro, the service worker and Netlify.
+
 ## Scope and layout
 
 - This repository is the Dutch-language WDT Toneel site. It uses Nuxt, Vue, TypeScript, and Zod. WordPress supplies content through its REST API, including ACF data for productions.

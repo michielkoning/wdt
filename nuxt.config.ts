@@ -272,6 +272,73 @@ export default defineNuxtConfig({
     mode: 'svg',
   },
   pwa: {
+    strategies: 'generate-sw',
+    generateSW: {
+      clientsClaim: true,
+      globPatterns: [
+        '**/index.html',
+        '_nuxt/**/*.{js,css,woff,woff2,svg,png,webp}',
+        '_i18n/**/messages.json',
+        'images/**/*.{svg,png}',
+        'favicon.ico',
+      ],
+      // Nuxt adds the prerendered payloads and app manifest to the precache.
+      ignoreURLParametersMatching: [/^_b$/, /^utm_/, /^fbclid$/],
+      urlManipulation: ({ url }) => {
+        // The PWA module stores prerendered pages without a trailing slash.
+        if (url.pathname === '/' || !url.pathname.endsWith('/')) return []
+        const page = new URL(url)
+        page.pathname = page.pathname.slice(0, -1)
+        return [page]
+      },
+      navigateFallback: null,
+      runtimeCaching: [
+        {
+          // Only public read endpoints may fall back to previously fetched data.
+          urlPattern: ({ request, sameOrigin, url }) =>
+            sameOrigin && !request.headers.has('authorization')
+            && /^\/api\/(activities|pages?|posts?|shows?|taxonomy|upcomingActivities|upcomingShows?)\/?$/.test(url.pathname),
+          method: 'GET',
+          handler: 'NetworkFirst',
+          options: {
+            cacheName: 'wdt-public-api',
+            networkTimeoutSeconds: 5,
+            expiration: {
+              maxEntries: 100,
+              maxAgeSeconds: 24 * 60 * 60,
+              purgeOnQuotaError: true,
+            },
+            plugins: [{
+              cacheWillUpdate: async ({ response }) => {
+                const policy = response.headers.get('cache-control') || ''
+                if (response.status !== 200 || /private|no-store/i.test(policy)) return null
+                return response.headers.get('content-type')?.includes('application/json') ? response : null
+              },
+            }],
+          },
+        },
+        {
+          urlPattern: ({ request }) => request.destination === 'image',
+          handler: 'StaleWhileRevalidate',
+          options: {
+            cacheName: 'wdt-wordpress-images',
+            // Cross-origin images loaded without CORS have opaque responses.
+            cacheableResponse: { statuses: [0, 200] },
+            expiration: {
+              maxEntries: 100,
+              maxAgeSeconds: 30 * 24 * 60 * 60,
+              purgeOnQuotaError: true,
+            },
+          },
+        },
+        {
+          urlPattern: ({ request, sameOrigin, url }) =>
+            sameOrigin && request.mode === 'navigate' && !url.pathname.startsWith('/api/'),
+          handler: 'NetworkOnly',
+          options: { precacheFallback: { fallbackURL: '/offline' } },
+        },
+      ],
+    },
     manifest: {
       background_color: '#18181b',
       theme_color: '#ffea0d',
@@ -281,6 +348,36 @@ export default defineNuxtConfig({
       orientation: 'portrait-primary',
       description: 'Toneelvereniging WDT is de oudste algemene toneelvereniging van Wageningen en werd in 1908 opgericht als Wageningse Dilettanten Toneelvereniging. WDT is een eigenzinnige en kleine amateurvereniging met spelers variërend tussen de 19 en 75 jaar. Samen op een plezierige manier theater van goede kwaliteit maken, staat voorop.',
       short_name: 'WDT',
+      screenshots: [
+        {
+          src: '/screenshots/home-desktop.jpg',
+          sizes: '1440x900',
+          type: 'image/jpeg',
+          form_factor: 'wide',
+          label: 'Homepage van WDT Toneel',
+        },
+        {
+          src: '/screenshots/show-desktop.jpg',
+          sizes: '1440x900',
+          type: 'image/jpeg',
+          form_factor: 'wide',
+          label: 'Pagina van een voorstelling',
+        },
+        {
+          src: '/screenshots/home-mobile.jpg',
+          sizes: '780x1688',
+          type: 'image/jpeg',
+          form_factor: 'narrow',
+          label: 'Homepage van WDT Toneel',
+        },
+        {
+          src: '/screenshots/show-mobile.jpg',
+          sizes: '780x1688',
+          type: 'image/jpeg',
+          form_factor: 'narrow',
+          label: 'Pagina van een voorstelling',
+        },
+      ],
       edge_side_panel: {
         preferred_width: 320,
       },
