@@ -32,6 +32,8 @@ export default defineNuxtConfig({
     },
     head: {
       link: [
+        { rel: 'icon', href: '/icons/favicon.ico', sizes: '16x16 32x32 48x48' },
+        { rel: 'apple-touch-icon', href: '/icons/apple-touch-icon.png', sizes: '180x180' },
         {
           rel: 'alternate',
           type: 'application/atom+xml',
@@ -279,7 +281,7 @@ export default defineNuxtConfig({
         'index.html',
         '_nuxt/**/*.{js,css,woff,woff2,svg,png,webp}',
         '_i18n/**/messages.json',
-        'favicon.ico',
+        'icons/*.{ico,png}',
       ],
       // Nuxt appends a payload glob. A custom transform replaces its homepage
       // rewrite too, so keep / and revision the unhashed build manifest.
@@ -372,6 +374,11 @@ export default defineNuxtConfig({
       orientation: 'portrait-primary',
       description: 'Toneelvereniging WDT is de oudste algemene toneelvereniging van Wageningen en werd in 1908 opgericht als Wageningse Dilettanten Toneelvereniging. WDT is een eigenzinnige en kleine amateurvereniging met spelers variërend tussen de 19 en 75 jaar. Samen op een plezierige manier theater van goede kwaliteit maken, staat voorop.',
       short_name: 'WDT',
+      icons: [
+        { src: '/icons/pwa-192.png', sizes: '192x192', type: 'image/png' },
+        { src: '/icons/pwa-512.png', sizes: '512x512', type: 'image/png' },
+        { src: '/icons/pwa-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+      ],
       screenshots: [
         {
           src: '/screenshots/home-desktop.jpg',
