@@ -71,9 +71,7 @@ export default defineNuxtConfig({
     },
   },
   runtimeConfig: {
-    public: {
-      apiUrl: '',
-    },
+    apiUrl: '',
   },
   experimental: {
     viewTransition: true,
@@ -167,11 +165,15 @@ export default defineNuxtConfig({
         ctx.routes.add(r)
       })
 
+      const baseUrl = process.env.NUXT_API_URL
+      if (!baseUrl) {
+        throw new Error('NUXT_API_URL is required to prerender WordPress routes')
+      }
+
       const fetchPagesByType = async (type: string) => {
         const PAGESIZE = 20
         let hasNextPage = true
         let page = 1
-        const baseUrl = process.env.NUXT_PUBLIC_API_URL as string
 
         while (hasNextPage) {
           const apiUrl = `${baseUrl}wp-json/wp/v2/${type}/?_fields[]=link&per_page=${PAGESIZE}&page=${[

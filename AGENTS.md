@@ -17,7 +17,7 @@
 
 ## Local checks
 
-- Use pnpm and the checked-in lockfile. Start local development with `pnpm dev`. Set `NUXT_PUBLIC_API_URL` to the WordPress base URL with a trailing slash. The local backend is typically `http://wdt.local/`.
+- Use pnpm and the checked-in lockfile. Start local development with `pnpm dev`. Set `NUXT_API_URL` to the WordPress base URL with a trailing slash. The local backend is typically `http://wdt.local/`.
 - Run `pnpm exec nuxt prepare` if generated Nuxt types are missing or stale. For a scoped type check, run `pnpm exec vue-tsc --noEmit -p .nuxt/tsconfig.app.json`, or use the matching `server`, `shared`, or `node` config for the code touched.
 - Run `pnpm exec eslint <changed files>` and Stylelint on changed CSS or Vue styles when applicable. The package lint scripts run with `--fix`, so prefer targeted commands when checking a small change.
 - Check the affected page or endpoint when changing routes, data fetching, or caching. Use `pnpm build` for production integration checks when WordPress is reachable. Check `netlify.toml` for the deployment command and publish directory.
