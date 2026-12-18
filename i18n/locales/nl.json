@@ -3,6 +3,11 @@
   "authors": "Auteur | Auteurs",
   "search": "Zoeken",
   "comments": "Geen reacties | Eén reactie | {count} reacties",
+  "detail": {
+    "invalid": "Ongeldige aanvraag",
+    "missing": "Pagina niet gevonden",
+    "unavailable": "Deze pagina is tijdelijk niet beschikbaar"
+  },
   "form": {
     "success": "Het formulier is verzonden",
     "comment": "Reactie",
