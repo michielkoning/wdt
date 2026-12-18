@@ -54,7 +54,7 @@ export const getUrl = ({
   locale?: string
 }) => {
   const config = useRuntimeConfig()
-  const baseUrl = `${config.public.apiUrl}wp-json/wp/v2/${type}/`
+  const baseUrl = `${config.apiUrl}wp-json/wp/v2/${type}/`
 
   const url = new URL(baseUrl)
   if (image) {

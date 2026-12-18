@@ -24,7 +24,7 @@ export default defineEventHandler(async (event) => {
   const key = Buffer.from(credentials, 'utf8').toString('base64')
 
   await $fetch('comments', {
-    baseURL: config.public.apiUrl,
+    baseURL: config.apiUrl,
     method: 'POST',
     body: {
       author_name: body.data.name,

@@ -22,8 +22,10 @@ pnpm install
 Create a local `.env` file with the base URL of a WordPress instance configured for WDT. Include the trailing slash. The app appends the REST API path itself.
 
 ```dotenv
-NUXT_PUBLIC_API_URL=https://wordpress.example.com/
+NUXT_API_URL=https://wordpress.example.com/
 ```
+
+Rename `NUXT_PUBLIC_API_URL` to `NUXT_API_URL` in your local `.env`. On Netlify, set the new name for both builds and functions in each deploy context before deploying this change. Keep the old variable until deployments using it have been retired. The URL is read during prerendering and by Nitro at runtime.
 
 ```bash
 pnpm dev
