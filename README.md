@@ -37,5 +37,6 @@ Open [localhost:3000](http://localhost:3000). The development OpenAPI spec is av
 
 - `pnpm typecheck` checks TypeScript.
 - `pnpm lint` runs ESLint and Stylelint with automatic fixes.
-- `pnpm build` creates a production build. Use `pnpm preview` to preview it locally.
-- `pnpm generate` prerenders the site. Netlify runs this command and publishes `dist`, as configured in `netlify.toml`. Generation needs access to the WordPress API through `NUXT_PUBLIC_API_URL`.
+- `pnpm build` creates the production site, including prerendered pages and Nitro server routes. Use `pnpm preview` to test the build locally.
+- Netlify runs `pnpm build` and publishes `dist` as configured in [netlify.toml](netlify.toml). The build needs access to WordPress using the base URL described under [Local development](#local-development).
+- Use `pnpm generate` only for a static export. It does not include a running Nitro server, so features such as archive searches and comment submission need a separately hosted API.
