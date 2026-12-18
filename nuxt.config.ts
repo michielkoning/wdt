@@ -34,7 +34,7 @@ export default defineNuxtConfig({
       link: [
         {
           rel: 'alternate',
-          type: 'application/atom+xml',
+          type: 'application/rss+xml',
           title: 'RSS Shows',
           href: 'https://www.wdttoneel.nl/feeds/shows.xml',
         },

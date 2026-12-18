@@ -29,6 +29,6 @@
     Content-Type = "application/manifest+json"
 
 [[headers]]
-  for = "/*.xml"
+  for = "/feeds/shows.xml"
   [headers.values]
-    Content-Type = "text/xml"
+    Content-Type = "application/rss+xml; charset=utf-8"

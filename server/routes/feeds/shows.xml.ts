@@ -1,4 +1,5 @@
 import { Feed } from 'feed'
+import { FeedShowsSchema } from '../../schemas/FeedShowsSchema'
 
 export default defineEventHandler(async (event) => {
   const { title, url, email, description } = useAppConfig()
@@ -11,7 +12,7 @@ export default defineEventHandler(async (event) => {
     language: 'nl',
     copyright: `All rights reserved ${new Date().getFullYear()}, ${title}`,
     feedLinks: {
-      rss2: `${url}/feed.xml`,
+      rss: `${url}feeds/shows.xml`,
     },
     author: {
       name: title,
@@ -20,21 +21,28 @@ export default defineEventHandler(async (event) => {
     },
   })
 
-  const shows = await $fetch('/api/shows')
+  const showsUrl = getUrl({
+    type: 'shows',
+    parent: 0,
+    pageSize: 12,
+    image: true,
+    fields: ['title', 'slug', 'excerpt', 'date_gmt', 'acf.dates'],
+  })
+  const shows = parseData(await $fetch(showsUrl), FeedShowsSchema)
 
-  for (const show of shows.items) {
-    if (show.dates.length) {
-      feed.addItem({
-        title: show.title,
-        id: `${url}shows/${show.slug}`,
-        link: url,
-        description: show.excerpt,
-        image: show.image?.src,
-        date: new Date(),
-      })
-    }
+  for (const show of shows) {
+    if (!show.acf.dates || !show.acf.dates.length) continue
+
+    feed.addItem({
+      title: parseTitle(show.title.rendered),
+      id: `${url}#show-${show.id}`,
+      link: `${url}voorstellingen/${show.slug}`,
+      description: show.excerpt.rendered,
+      image: show._embedded?.['wp:featuredmedia']?.[0]?.source_url,
+      date: show.date_gmt,
+    })
   }
 
-  setHeader(event, 'Content-Type', 'application/xml')
+  setHeader(event, 'Content-Type', 'application/rss+xml; charset=utf-8')
   return feed.rss2()
 })
