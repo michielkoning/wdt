@@ -17,11 +17,16 @@
     immutable'''
 
 [[headers]]
-  for = "/*.js"
+  for = "/_nuxt/*.js"
   [headers.values]
     cache-control = '''
     max-age=31536000,
     immutable'''
+
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    cache-control = "no-cache"
 
 [[headers]]
   for = "/manifest.webmanifest"

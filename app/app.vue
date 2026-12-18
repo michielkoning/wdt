@@ -10,6 +10,7 @@ useHead({
 
 <template>
   <div class="page">
+    <nuxt-pwa-manifest />
     <nuxt-route-announcer />
     <nuxt-loading-indicator
       color="#a12b12"
