@@ -12,7 +12,7 @@ definePageMeta({
 
 const route = useRoute()
 
-const { data } = await useFetch('/api/page', {
+const { data, error } = await useFetch('/api/page', {
   query: {
     slug: route.params.slug,
   },
@@ -25,10 +25,12 @@ useSeoMeta({
 </script>
 
 <template>
-  <block-wrapper>
-    <center-wrapper
-      v-if="data"
-    >
+  <detail-fallback
+    v-if="error"
+    :status="error.statusCode"
+  />
+  <block-wrapper v-else-if="data">
+    <center-wrapper>
       <h1>
         {{ data.title }}
       </h1>

@@ -12,7 +12,7 @@ definePageMeta({
 
 const route = useRoute()
 
-const { data } = await useFetch('/api/show', {
+const { data, error } = await useFetch('/api/show', {
   query: {
     slug: route.params.slug,
   },
@@ -46,7 +46,11 @@ const imageViewTransitioName = computed(() => {
 </script>
 
 <template>
-  <div v-if="data">
+  <detail-fallback
+    v-if="error"
+    :status="error.statusCode"
+  />
+  <div v-else-if="data">
     <block-wrapper>
       <center-wrapper>
         <h1>{{ data.title }}</h1>
