@@ -105,6 +105,18 @@ export default defineNuxtConfig({
 
   },
   vite: {
+    plugins: [{
+      name: 'nuxt-css-sourcemap',
+      config(config) {
+        const css = config.css?.devSourcemap
+        if (css === undefined) return
+
+        delete config.css?.devSourcemap
+        if (typeof config.dev?.sourcemap !== 'boolean') {
+          return { dev: { sourcemap: { css, ...config.dev?.sourcemap } } }
+        }
+      },
+    }],
     optimizeDeps: {
       include: [
         // '@unhead/schema-org/vue',
