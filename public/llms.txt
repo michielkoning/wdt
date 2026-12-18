@@ -1,0 +1,14 @@
+# WDT Toneel
+
+> WDT Toneel is een amateurtoneelvereniging uit Wageningen. Op de website vind je voorstellingen, nieuws en informatie over de vereniging.
+
+## Nieuws en voorstellingen
+
+- [Nieuws](https://www.wdttoneel.nl/nieuws): Lees het laatste nieuws van WDT.
+- [Voorstellingen](https://www.wdttoneel.nl/voorstellingen): Doorzoek het archief van voorstellingen van WDT.
+
+## Vereniging
+
+- [Over WDT](https://www.wdttoneel.nl/over-wdt): Lees hoe de spelers en regisseurs samen theater maken.
+- [Geschiedenis](https://www.wdttoneel.nl/geschiedenis): Ontdek de geschiedenis van WDT sinds de oprichting in 1908.
+- [Contact](https://www.wdttoneel.nl/contact): Vind de contactgegevens van WDT.
