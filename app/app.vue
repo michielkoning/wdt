@@ -1,6 +1,8 @@
 <script setup lang="ts">
 const { title } = useAppConfig()
 
+useAgents()
+
 useHead({
   titleTemplate: (titleChunk) => {
     return titleChunk ? `${titleChunk} | ${title}` : title

@@ -27,7 +27,7 @@ export const getUrl = ({
   date,
   dateBefore,
   dateAfter,
-
+  upcoming,
   orderby,
   order,
   locale,
@@ -52,6 +52,7 @@ export const getUrl = ({
   orderby?: 'menu_order' | 'title'
   order?: 'asc' | 'desc'
   locale?: string
+  upcoming?: boolean
 }) => {
   const config = useRuntimeConfig()
   const baseUrl = `${config.apiUrl}wp-json/wp/v2/${type}/`
@@ -68,6 +69,10 @@ export const getUrl = ({
   if (fields.includes('acf')) {
     url.searchParams.set('acf_format', 'standard')
   }
+  if (upcoming) {
+    url.searchParams.set('upcoming', 'true')
+  }
+
   if (slug) {
     url.searchParams.set('slug', slug)
   }

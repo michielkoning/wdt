@@ -1,8 +1,9 @@
-import { safeParse, z } from 'zod'
+import { z } from 'zod'
 import { ShowsSchema } from '../schemas/ShowsSchema'
 
 const querySchema = z.object({
   page: z.coerce.number().default(1),
+  pageSize: z.coerce.number().default(12),
   search: z.string().optional(),
   directors: z.coerce.number()
     .transform(val => val > 0 ? [val] : undefined)
@@ -12,10 +13,11 @@ const querySchema = z.object({
     .transform(val => val > 0 ? [val] : undefined)
     .or(z.array(z.coerce.number()))
     .optional(),
+  upcoming: z.preprocess(val => val === 'true', z.boolean()),
 })
 
 export default defineCachedEventHandler(async (event): Promise<ShowList> => {
-  const query = await getValidatedQuery(event, input => safeParse(querySchema, input))
+  const query = await getValidatedQuery(event, input => z.safeParse(querySchema, input))
 
   if (!query.success) {
     throw createError({
@@ -28,9 +30,10 @@ export default defineCachedEventHandler(async (event): Promise<ShowList> => {
     search: query.data.search,
     directors: query.data.directors,
     authors: query.data.authors,
-    pageSize: 12,
+    pageSize: query.data.pageSize,
     image: true,
     type: 'shows',
+    upcoming: true,
     parent: 0,
     fields: ['title', 'slug', 'excerpt', 'date_gmt', 'acf', 'link'],
   })

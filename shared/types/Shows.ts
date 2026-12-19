@@ -18,6 +18,7 @@ export type Show = ShowBase & {
 }
 
 export type ShowListItem = ShowBase & {
+  link: string
   slug: string
   publishedAt: string
   acts: string[]

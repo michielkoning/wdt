@@ -14,6 +14,7 @@ export const ShowsSchema = z.object({
         rendered: z.string(),
       }).transform(val => val.rendered),
       slug: z.string(),
+      link: z.url(),
       _embedded: z.object({
         'wp:featuredmedia': z.array(ImageSchema).default([]),
       }).default({
@@ -62,6 +63,7 @@ export const ShowsSchema = z.object({
   ).transform(val => val.map((item): ShowListItem => {
     return {
       id: item.id,
+      link: item.link,
       publishedAt: item.date_gmt,
       excerpt: item.excerpt,
       slug: item.slug,
