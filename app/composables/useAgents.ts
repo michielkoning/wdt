@@ -15,7 +15,7 @@ When using the featured image, use ![image.alt](image.src). Use the title if the
 export default () => {
   useAgentTool(defineAgentTool({
     name: 'get_upcoming_shows',
-    description: `List all upcoming WDT Toneel shows in order of next performance, with future dates only.
+    description: `List all upcoming WDT Toneel productions, ordered by their next performance. Use this tool when someone asks what's playing, what's coming up or when they can attend a show. Display future performance dates only.
 ${showFormat}`,
     annotations: { readOnlyHint: true },
     execute: (query, { signal }) => $fetch('/api/upcomingShows', { query, signal }),
@@ -23,7 +23,7 @@ ${showFormat}`,
 
   useAgentTool(defineAgentTool({
     name: 'get_shows',
-    description: `Browse or search all WDT Toneel shows, including past productions. Use page and totalPages for pagination.
+    description: `Browse and search the complete WDT Toneel production archive, including past and upcoming shows. Filter by director or author. Use page and totalPages for pagination. Use get_upcoming_shows for upcoming performances only.
 ${showFormat}`,
     annotations: { readOnlyHint: true },
     input: z.strictObject({
