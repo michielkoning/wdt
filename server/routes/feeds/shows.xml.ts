@@ -11,7 +11,7 @@ export default defineEventHandler(async (event) => {
     language: 'nl',
     copyright: `All rights reserved ${new Date().getFullYear()}, ${title}`,
     feedLinks: {
-      rss2: `${url}/feed.xml`,
+      rss: `${url}feeds/shows.xml`,
     },
     author: {
       name: title,
@@ -23,18 +23,16 @@ export default defineEventHandler(async (event) => {
   const shows = await $fetch('/api/shows')
 
   for (const show of shows.items) {
-    if (show.dates.length) {
-      feed.addItem({
-        title: show.title,
-        id: `${url}shows/${show.slug}`,
-        link: url,
-        description: show.excerpt,
-        image: show.image?.src,
-        date: new Date(),
-      })
-    }
+    feed.addItem({
+      title: show.title,
+      id: `${url}#show-${show.id}`,
+      link: `${url}voorstellingen/${show.slug}`,
+      description: show.excerpt,
+      image: show.image?.src,
+      date: new Date(show.publishedAt),
+    })
   }
 
-  setHeader(event, 'Content-Type', 'application/xml')
+  setHeader(event, 'Content-Type', 'application/rss+xml; charset=utf-8')
   return feed.rss2()
 })

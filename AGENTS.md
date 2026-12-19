@@ -33,6 +33,7 @@ Read the relevant guides before editing. Follow more than one when a change cros
 - Follow the nearby Vue `<script setup lang="ts">` and kebab-case template conventions. Reuse existing wrappers, components from `@m11g/library`, CSS custom properties, and media queries.
 - Use Nuxt auto-imports where available in the file's scope. Keep explicit imports for dependencies outside that scope and use names that avoid collisions with DOM types.
 - Write visitor-facing copy in Dutch. For WebMCP forms, follow the current English convention for `tooldescription` and `toolparamdescription`, and keep `toolname` stable when editing copy.
+- Always fetch WordPress content through the site's internal `/api/` endpoints in pages, components, composables and server routes, including RSS feeds. For example, use `$fetch('/api/shows')` in the shows feed. Extend the endpoint and its schema when additional fields are needed.
 - Validate request inputs and WordPress payloads with Zod at the server boundary. Preserve existing API URLs, response shapes, and filter behavior when changing internals. For new schema-derived API contracts, infer types from the response schema and use that same schema for OpenAPI when needed.
 - Keep WordPress credentials server-side. For password-protected pages, send passwords from the browser in a POST body and let WordPress verify them. Keep passwords out of logs and protected content out of prerendered payloads and shared caches. Use an uncached response with `Cache-Control: no-store` for unlocked content.
 

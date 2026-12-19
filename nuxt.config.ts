@@ -36,7 +36,7 @@ export default defineNuxtConfig({
         { rel: 'apple-touch-icon', href: '/icons/apple-touch-icon.png', sizes: '180x180' },
         {
           rel: 'alternate',
-          type: 'application/atom+xml',
+          type: 'application/rss+xml',
           title: 'RSS Shows',
           href: 'https://www.wdttoneel.nl/feeds/shows.xml',
         },
