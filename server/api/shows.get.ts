@@ -33,7 +33,7 @@ export default defineCachedEventHandler(async (event): Promise<ShowList> => {
     pageSize: query.data.pageSize,
     image: true,
     type: 'shows',
-    upcoming: true,
+    upcoming: query.data.upcoming,
     parent: 0,
     fields: ['title', 'slug', 'excerpt', 'date_gmt', 'acf', 'link'],
   })
