@@ -1,5 +1,7 @@
 # Nitro and WordPress
 
+Reuse the internal API for server-side consumers too. The [shows RSS handler](../server/routes/feeds/shows.xml.ts) calls `$fetch('/api/shows')` and formats the normalized response as XML. If a consumer needs additional data, extend the appropriate endpoint or add one under `server/api/`. Avoid duplicating WordPress queries or schemas in the consumer.
+
 Follow a field from request to consumer before changing its shape. The production list is a useful example.
 
 1. [shows.get.ts](../server/api/shows.get.ts) validates the query. Preserve the default page, scalar and array taxonomy filters, and the zero value used to clear a single selection.
