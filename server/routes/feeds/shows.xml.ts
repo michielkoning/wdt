@@ -1,5 +1,4 @@
 import { Feed } from 'feed'
-import { FeedShowsSchema } from '../../schemas/FeedShowsSchema'
 
 export default defineEventHandler(async (event) => {
   const { title, url, email, description } = useAppConfig()
@@ -21,25 +20,16 @@ export default defineEventHandler(async (event) => {
     },
   })
 
-  const showsUrl = getUrl({
-    type: 'shows',
-    parent: 0,
-    pageSize: 12,
-    image: true,
-    fields: ['title', 'slug', 'excerpt', 'date_gmt', 'acf.dates'],
-  })
-  const shows = parseData(await $fetch(showsUrl), FeedShowsSchema)
+  const shows = await $fetch('/api/shows')
 
-  for (const show of shows) {
-    if (!show.acf.dates || !show.acf.dates.length) continue
-
+  for (const show of shows.items) {
     feed.addItem({
-      title: parseTitle(show.title.rendered),
+      title: show.title,
       id: `${url}#show-${show.id}`,
       link: `${url}voorstellingen/${show.slug}`,
-      description: show.excerpt.rendered,
-      image: show._embedded?.['wp:featuredmedia']?.[0]?.source_url,
-      date: show.date_gmt,
+      description: show.excerpt,
+      image: show.image?.src,
+      date: new Date(show.publishedAt),
     })
   }
 

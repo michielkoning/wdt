@@ -6,6 +6,7 @@ export const ShowsSchema = z.object({
   items: z.array(
     z.object({
       id: z.number(),
+      date_gmt: z.string().transform(value => `${value}Z`).pipe(z.iso.datetime()),
       title: z.object({
         rendered: z.string(),
       }).transform(val => parseTitle(val.rendered)),
@@ -61,6 +62,7 @@ export const ShowsSchema = z.object({
   ).transform(val => val.map((item): ShowListItem => {
     return {
       id: item.id,
+      publishedAt: item.date_gmt,
       excerpt: item.excerpt,
       slug: item.slug,
       title: item.title,

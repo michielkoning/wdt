@@ -65,7 +65,7 @@ export const getUrl = ({
   }
   const allFields = ['id', ...fields]
   url.searchParams.set('_fields', allFields.join(','))
-  if (fields.some(field => field === 'acf' || field.startsWith('acf.'))) {
+  if (fields.includes('acf')) {
     url.searchParams.set('acf_format', 'standard')
   }
   if (slug) {
