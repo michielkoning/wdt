@@ -5,11 +5,10 @@ const { data } = await useFetch('/api/upcomingShow')
 </script>
 
 <template>
-  <center-wrapper>
+  <center-wrapper v-if="data">
     <block-wrapper>
       <h1>Volgende voorstelling</h1>
       <clickable-wrapper
-        v-if="data"
         tag="div"
         :to="$localePath({
           name: 'show',

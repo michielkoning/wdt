@@ -18,7 +18,13 @@ export default () => {
     description: `List all upcoming WDT Toneel productions, ordered by their next performance. Use this tool when someone asks what's playing, what's coming up or when they can attend a show. Display future performance dates only.
 ${showFormat}`,
     annotations: { readOnlyHint: true },
-    execute: (query, { signal }) => $fetch('/api/upcomingShows', { query, signal }),
+    execute: (query, { signal }) => $fetch('/api/shows', {
+      query: {
+        ...query,
+        upcoming: true,
+      },
+      signal,
+    }),
   }))
 
   useAgentTool(defineAgentTool({
