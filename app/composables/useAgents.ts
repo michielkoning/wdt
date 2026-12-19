@@ -29,9 +29,23 @@ ${showFormat}`,
     input: z.strictObject({
       page: z.int().positive().optional().describe('Page number, starting at 1.'),
       search: z.string().optional().describe('Search text for productions.'),
-      directors: z.array(z.int().positive()).optional().describe('Director IDs to filter by.'),
-      authors: z.array(z.int().positive()).optional().describe('Author IDs to filter by.'),
+      directors: z.array(z.int().positive()).optional().describe('Director IDs from get_directors.'),
+      authors: z.array(z.int().positive()).optional().describe('Author IDs from get_authors.'),
     }),
     execute: (query, { signal }) => $fetch('/api/shows', { query, signal }),
+  }))
+
+  useAgentTool(defineAgentTool({
+    name: 'get_directors',
+    description: 'List WDT Toneel directors. Match a director by name (title) and pass their ID (value) in the directors array of get_shows.',
+    annotations: { readOnlyHint: true },
+    execute: (_, { signal }) => $fetch('/api/taxonomy', { query: { type: 'directors' }, signal }),
+  }))
+
+  useAgentTool(defineAgentTool({
+    name: 'get_authors',
+    description: 'List authors of WDT Toneel productions. Match an author by name (title) and pass their ID (value) in the authors array of get_shows.',
+    annotations: { readOnlyHint: true },
+    execute: (_, { signal }) => $fetch('/api/taxonomy', { query: { type: 'authors' }, signal }),
   }))
 }
