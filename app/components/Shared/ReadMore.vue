@@ -1,5 +1,5 @@
 <template>
-  <span>Lees verder</span>
+  <span>{{ $t('readMore') }}</span>
 </template>
 
 <style lang="css" scoped>

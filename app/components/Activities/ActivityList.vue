@@ -36,7 +36,7 @@ const data: Activity[] = [{
     class="wrapper"
   >
     <center-wrapper>
-      <h1>Agenda</h1>
+      <h1>{{ $t('agenda') }}</h1>
       <ul v-if="data.length">
         <li
           v-for="item in data"
@@ -53,18 +53,18 @@ const data: Activity[] = [{
             {{ item.title }}
           </div>
           <div class="location">
-            Wilde Wereld
+            {{ $t('activityLocation') }}
           </div>
           <div
             v-if="item.type === 'post'"
             class="members-only"
           >
-            Members only
+            {{ $t('membersOnly') }}
           </div>
         </li>
       </ul>
       <p v-else>
-        Geen activiteit gevonden
+        {{ $t('noActivityFound') }}
       </p>
     </center-wrapper>
   </block-wrapper>

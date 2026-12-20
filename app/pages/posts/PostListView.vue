@@ -8,9 +8,11 @@ definePageMeta({
   },
 })
 
+const { t } = useI18n()
+
 useSeoMeta({
-  title: () => 'Nieuws',
-  ogTitle: () => 'Nieuws',
+  title: () => t('news'),
+  ogTitle: () => t('news'),
 })
 </script>
 

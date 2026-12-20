@@ -92,7 +92,7 @@ useSeo({
             />
             <app-button
               v-if="data.ticketsUrl"
-              title="Koop kaarten"
+              :title="$t('buyTickets')"
               class="btn"
               commandfor="tickets"
               command="show-modal"
@@ -134,10 +134,10 @@ useSeo({
       <app-dialog
         v-if="data.ticketsUrl"
         id="tickets"
-        :title="`Tickets voor ${data.title}`"
+        :title="$t('ticketsForShow', { title: data.title })"
       >
         <iframe
-          title="Ik Ben Aanwezig Shop"
+          :title="$t('ticketShopName')"
           :src="data.ticketsUrl"
           width="100%"
           height="1400"

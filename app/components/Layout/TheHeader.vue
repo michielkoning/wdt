@@ -60,13 +60,13 @@ onUnmounted(() => {
             name: 'home',
           }"
         >
-          Toneelvereniging WDT Wageningen
+          {{ $t('theatreAssociationName') }}
         </nuxt-link-locale>
 
         <button
           class="btn-open"
           popovertarget="menu"
-          aria-label="Menu"
+          :aria-label="$t('menu')"
         >
           <icon
             class="icon"
@@ -99,7 +99,7 @@ onUnmounted(() => {
                 }"
                 @click="closePopover"
               >
-                Home
+                {{ $t('home') }}
               </nuxt-link-locale>
             </li>
             <li>
@@ -110,7 +110,7 @@ onUnmounted(() => {
                 }"
                 @click="closePopover"
               >
-                Voorstellingen
+                {{ $t('shows') }}
               </nuxt-link-locale>
             </li>
             <li>
@@ -123,7 +123,7 @@ onUnmounted(() => {
                 }"
                 @click="closePopover"
               >
-                Over WDT
+                {{ $t('aboutWdt') }}
               </nuxt-link-locale>
             </li>
 
@@ -137,7 +137,7 @@ onUnmounted(() => {
                 }"
                 @click="closePopover"
               >
-                Geschiedenis
+                {{ $t('history') }}
               </nuxt-link-locale>
             </li>
             <li>
@@ -150,7 +150,7 @@ onUnmounted(() => {
                 }"
                 @click="closePopover"
               >
-                Contact
+                {{ $t('contact') }}
               </nuxt-link-locale>
             </li>
           </ol>

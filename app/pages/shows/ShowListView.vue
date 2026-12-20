@@ -12,6 +12,8 @@ definePageMeta({
   },
 })
 
+const { t } = useI18n()
+
 const { defineField } = useForm({
   name: 'filters',
   validationSchema: toTypedSchema(z.object({
@@ -37,7 +39,7 @@ const title = useTemplateRef('title')
 const page = computed(() => route.query.page ? Number(route.query.page) : 1)
 
 useSeo({
-  title: 'Voorstellingen',
+  title: t('shows'),
 })
 
 const { start, finish } = useLoadingIndicator()
@@ -84,7 +86,7 @@ watch(page, async () => {
     <block-wrapper>
       <header>
         <h1 ref="title">
-          Voorstellingen
+          {{ $t('shows') }}
         </h1>
         <shows-filter />
       </header>

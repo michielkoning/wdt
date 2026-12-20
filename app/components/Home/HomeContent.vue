@@ -35,7 +35,7 @@ defineProps<{
                   slug: 'over-wdt',
                 },
               })"
-              title="Lees verder"
+              :title="$t('readMore')"
             />
           </div>
         </div>

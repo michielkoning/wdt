@@ -4,6 +4,8 @@ import {
   CenterWrapper,
 } from '@m11g/library'
 
+const { t } = useI18n()
+
 const props = withDefaults(defineProps<{
   variant?: 'all' | 'latest'
   excludeId?: number
@@ -30,17 +32,7 @@ const { data } = await useFetch('/api/posts', {
   },
 })
 
-const title = computed(() => {
-  if (props.excludeId) {
-    return 'Overig nieuws'
-  }
-  else if (props.variant === 'latest') {
-    return 'Nieuws'
-  }
-  else {
-    return 'Nieuws'
-  }
-})
+const title = computed(() => props.excludeId ? t('otherNews') : t('news'))
 </script>
 
 <template>
