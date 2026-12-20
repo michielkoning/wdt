@@ -2,6 +2,7 @@
 const { title } = useAppConfig()
 
 useAgents()
+useSiteSchema()
 
 useHead({
   titleTemplate: (titleChunk) => {

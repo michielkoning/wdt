@@ -1,14 +1,14 @@
 import { Feed } from 'feed'
 
 export default defineEventHandler(async (event) => {
-  const { title, url, email, description } = useAppConfig()
+  const { title, url, email, description, language } = useAppConfig()
 
   const feed = new Feed({
     title,
     description,
     id: url,
     link: url,
-    language: 'nl',
+    language,
     copyright: `All rights reserved ${new Date().getFullYear()}, ${title}`,
     feedLinks: {
       rss: `${url}feeds/shows.xml`,

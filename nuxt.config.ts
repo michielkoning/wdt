@@ -1,5 +1,25 @@
 import { ofetch } from 'ofetch'
 
+const site = {
+  title: 'WDT Toneel',
+  email: 'info@wdttoneel.nl',
+  url: 'https://www.wdttoneel.nl/',
+  description: 'Toneelvereniging WDT is de oudste algemene toneelvereniging van Wageningen en werd in 1908 opgericht als Wageningse Dilettanten Toneelvereniging. WDT is een eigenzinnige en kleine amateurvereniging met spelers variërend tussen de 19 en 75 jaar. Samen op een plezierige manier theater van goede kwaliteit maken, staat voorop.',
+  language: 'nl',
+  foundingDate: '1908',
+  siteDescription: 'Voorstellingen, nieuws en informatie over toneelvereniging WDT in Wageningen.',
+  logo: {
+    src: '/icons/pwa-512.png',
+    width: 512,
+    height: 512,
+    description: 'Logo WDT',
+  },
+  social: {
+    instagram: 'https://www.instagram.com/wdttoneel/',
+    facebook: 'https://www.facebook.com/Toneelvereniging-WDT-Wageningen-281724261856217/',
+  },
+}
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
 
@@ -38,7 +58,7 @@ export default defineNuxtConfig({
           rel: 'alternate',
           type: 'application/rss+xml',
           title: 'RSS Shows',
-          href: 'https://www.wdttoneel.nl/feeds/shows.xml',
+          href: `${site.url}feeds/shows.xml`,
         },
       ],
       meta: [
@@ -53,7 +73,7 @@ export default defineNuxtConfig({
           name: 'apple-mobile-web-app-status-bar-style',
           content: 'black-translucent',
         },
-        { name: 'apple-mobile-web-app-title', content: 'title' },
+        { name: 'apple-mobile-web-app-title', content: site.title },
         { name: 'theme-color', content: '#ac4747' },
       ],
     },
@@ -72,6 +92,7 @@ export default defineNuxtConfig({
       scrollBehaviorType: 'auto',
     },
   },
+  appConfig: site,
   runtimeConfig: {
     apiUrl: '',
   },
@@ -259,13 +280,13 @@ export default defineNuxtConfig({
     experimental: {
       strictSeo: true,
     },
-    defaultLocale: 'nl',
-    baseUrl: 'https://www.wdttoneel.nl/',
+    defaultLocale: site.language,
+    baseUrl: site.url,
     locales: [
       {
         name: 'Nederlands',
-        code: 'nl',
-        language: 'nl',
+        code: site.language,
+        language: site.language,
         file: 'nl.json',
       },
     ],
@@ -369,14 +390,14 @@ export default defineNuxtConfig({
       background_color: '#18181b',
       theme_color: '#ffea0d',
       categories: ['entertainment'],
-      lang: 'nl',
+      lang: site.language,
       name: 'Toneelvereniging WDT',
       orientation: 'portrait-primary',
-      description: 'Toneelvereniging WDT is de oudste algemene toneelvereniging van Wageningen en werd in 1908 opgericht als Wageningse Dilettanten Toneelvereniging. WDT is een eigenzinnige en kleine amateurvereniging met spelers variërend tussen de 19 en 75 jaar. Samen op een plezierige manier theater van goede kwaliteit maken, staat voorop.',
+      description: site.description,
       short_name: 'WDT',
       icons: [
         { src: '/icons/pwa-192.png', sizes: '192x192', type: 'image/png' },
-        { src: '/icons/pwa-512.png', sizes: '512x512', type: 'image/png' },
+        { src: site.logo.src, sizes: `${site.logo.width}x${site.logo.height}`, type: 'image/png' },
         { src: '/icons/pwa-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
       ],
       screenshots: [

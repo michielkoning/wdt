@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import { CenterWrapper, AppButton } from '@m11g/library'
 
+const { email } = useAppConfig()
 const subject = encodeURI('Inschrijven voor de wdt nieuwsbrief')
 const body = encodeURI('Ik wil me graag inschrijven voor de nieuwsbrief van WDT.')
 </script>
@@ -15,7 +16,7 @@ const body = encodeURI('Ik wil me graag inschrijven voor de nieuwsbrief van WDT.
             <app-button
               title="Inschrijven op de mailinglist"
               theme="secondary"
-              :href="`mailto:info@wdttoneel.nl?body=${body}&subject=${subject}`"
+              :href="`mailto:${email}?body=${body}&subject=${subject}`"
               :external="true"
               class="btn"
             />
@@ -38,13 +39,13 @@ const body = encodeURI('Ik wil me graag inschrijven voor de nieuwsbrief van WDT.
         <li>
           Contact<br>
           <a
-            href="mailto:info@wdttoneel.nl"
+            :href="`mailto:${email}`"
             class="link"
-          >info@wdttoneel.nl</a>
+          >{{ email }}</a>
 
           Voor leden<br>
           <a
-            href="mailto:info@wdttoneel.nl"
+            :href="`mailto:${email}`"
             class="link"
           >Ledenpagina</a>
         </li>

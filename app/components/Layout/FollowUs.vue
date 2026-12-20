@@ -1,10 +1,14 @@
+<script setup lang="ts">
+const { social } = useAppConfig()
+</script>
+
 <template>
   <div class="follow-us">
     <div class="text">
       Volg ons op Facebook en Instagram
     </div>
     <nuxt-link
-      to="https://www.instagram.com/wdttoneel/"
+      :to="social.instagram"
       external
       aria-label="WDT op Instagram"
     >
@@ -15,7 +19,7 @@
     </nuxt-link>
     <nuxt-link
       aria-label="WDT op Facebook"
-      to="https://www.facebook.com/Toneelvereniging-WDT-Wageningen-281724261856217/"
+      :to="social.facebook"
       external
     >
       <icon
