@@ -10,6 +10,9 @@ export const PostSchema = z.array(
     content: z.object({
       rendered: z.string(),
     }),
+    excerpt: z.object({
+      rendered: z.string(),
+    }),
     date: z.string(),
     _embedded: z.object({
       'wp:featuredmedia': z.array(ImageSchema).default([]),
@@ -19,11 +22,11 @@ export const PostSchema = z.array(
   }).transform((item) => {
     return {
       content: item.content.rendered,
+      excerpt: item.excerpt.rendered,
       id: item.id,
       title: item.title.rendered,
       date: item.date,
       image: getFeaturedImage(item._embedded['wp:featuredmedia']),
-
     }
   }),
 ).transform((val) => {

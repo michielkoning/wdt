@@ -6,6 +6,9 @@ export const PagesSchema: z.ZodType<Page[]> = z.array(
     title: z.object({
       rendered: z.string(),
     }).transform(val => parseTitle(val.rendered)),
+    excerpt: z.object({
+      rendered: z.string(),
+    }),
     content: z.object({
       rendered: z.string(),
     }),
@@ -13,6 +16,7 @@ export const PagesSchema: z.ZodType<Page[]> = z.array(
     return {
       id: item.id,
       title: item.title,
+      excerpt: item.excerpt.rendered,
       content: item.content.rendered,
     }
   }),

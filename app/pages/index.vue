@@ -13,6 +13,12 @@ const { data } = await useFetch('/api/page', {
     slug: 'home',
   },
 })
+
+useSeo({
+  title: data.value?.title,
+  description: data.value?.excerpt,
+  image: data.value?.image,
+})
 </script>
 
 <template>

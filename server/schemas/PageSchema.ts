@@ -10,6 +10,9 @@ export const PageSchema: z.ZodType<Page | undefined> = z.array(
     content: z.object({
       rendered: z.string(),
     }),
+    excerpt: z.object({
+      rendered: z.string(),
+    }),
     _embedded: z.object({
       'wp:featuredmedia': z.array(ImageSchema).default([]),
     }).default({
@@ -19,6 +22,7 @@ export const PageSchema: z.ZodType<Page | undefined> = z.array(
     return {
       id: item.id,
       title: item.title.rendered,
+      excerpt: item.excerpt.rendered,
       content: item.content.rendered,
       image: getFeaturedImage(item._embedded['wp:featuredmedia']),
     }

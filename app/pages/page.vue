@@ -18,9 +18,10 @@ const { data } = await useFetch('/api/page', {
   },
 })
 
-useSeoMeta({
-  title: () => data.value?.title,
-  ogTitle: () => data.value?.title,
+useSeo({
+  title: data.value?.title,
+  description: data.value?.excerpt,
+  image: data.value?.image,
 })
 </script>
 

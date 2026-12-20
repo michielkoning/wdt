@@ -18,7 +18,7 @@ export default defineCachedEventHandler(async (event): Promise<Page> => {
     slug: query.data.slug,
     image: true,
     type: 'pages',
-    fields: ['title', 'content', 'acf'],
+    fields: ['title', 'content', 'acf', 'excerpt'],
   })
 
   const response = await $fetch(url)

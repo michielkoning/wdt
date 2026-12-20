@@ -43,6 +43,12 @@ const imageViewTransitioName = computed(() => {
   }
   return 'none'
 })
+
+useSeo({
+  title: data.value?.title,
+  description: data.value?.excerpt,
+  image: data.value?.image,
+})
 </script>
 
 <template>

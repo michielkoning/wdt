@@ -36,10 +36,10 @@ const title = useTemplateRef('title')
 
 const page = computed(() => route.query.page ? Number(route.query.page) : 1)
 
-useSeoMeta({
-  title: () => 'Voorstellingen',
-  ogTitle: () => 'Voorstellingen',
+useSeo({
+  title: 'Voorstellingen',
 })
+
 const { start, finish } = useLoadingIndicator()
 
 const { data, execute } = await useFetch('/api/shows', {
