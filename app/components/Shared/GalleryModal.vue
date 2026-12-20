@@ -11,7 +11,7 @@ defineProps<{
 <template>
   <app-dialog
     :id="id"
-    :title="`Foto's van ${title}`"
+    :title="$t('gallery.title', { title })"
   >
     <ul>
       <li

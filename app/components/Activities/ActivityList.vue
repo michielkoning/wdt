@@ -3,27 +3,29 @@
 
 import { CenterWrapper } from '@m11g/library'
 
+const { t } = useI18n()
+
 const data: Activity[] = [{
   date: '2026-11-12',
-  title: 'Algemene leden vergadering',
+  title: t('activities.meeting'),
   id: 0,
   slug: '/',
   type: 'post',
 }, {
   date: '2026-12-10',
-  title: 'Presentatie montagetheater',
+  title: t('activities.presentation'),
   id: 2,
   slug: '/',
   type: 'show',
 }, {
   date: '2026-12-10',
-  title: 'Voorstelling korte productie',
+  title: t('activities.shortShow'),
   id: 4,
   slug: '/',
   type: 'show',
 }, {
   date: '2026-12-11',
-  title: 'Voorstelling korte productie',
+  title: t('activities.shortShow'),
   id: 5,
   slug: '/',
   type: 'show',
@@ -36,7 +38,7 @@ const data: Activity[] = [{
     class="wrapper"
   >
     <center-wrapper>
-      <h1>Agenda</h1>
+      <h1>{{ $t('activities.title') }}</h1>
       <ul v-if="data.length">
         <li
           v-for="item in data"
@@ -53,18 +55,18 @@ const data: Activity[] = [{
             {{ item.title }}
           </div>
           <div class="location">
-            Wilde Wereld
+            {{ $t('activities.location') }}
           </div>
           <div
             v-if="item.type === 'post'"
             class="members-only"
           >
-            Members only
+            {{ $t('activities.membersOnly') }}
           </div>
         </li>
       </ul>
       <p v-else>
-        Geen activiteit gevonden
+        {{ $t('activities.empty') }}
       </p>
     </center-wrapper>
   </block-wrapper>

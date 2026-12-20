@@ -43,7 +43,7 @@ const onSubmit = handleSubmit(async () => {
   <app-form
     :errors
     :success-text="$t('form.success')"
-    button-title="Reactie plaatsen"
+    :button-title="$t('form.submit')"
     toolname="add_show_comment"
     tooldescription="Post a comment on the show on this page. Enter your name, email address, and comment."
     method="POST"
@@ -51,7 +51,7 @@ const onSubmit = handleSubmit(async () => {
     @submit-form="onSubmit"
   >
     <form-fieldset
-      title="Geef een reactie"
+      :title="$t('form.heading')"
       class="fieldset"
       :columns="2"
     >

@@ -5,12 +5,12 @@ const { social } = useAppConfig()
 <template>
   <div class="follow-us">
     <div class="text">
-      Volg ons op Facebook en Instagram
+      {{ $t('footer.follow') }}
     </div>
     <nuxt-link
       :to="social.instagram"
       external
-      aria-label="WDT op Instagram"
+      :aria-label="$t('footer.instagram')"
     >
       <icon
         class="icon"
@@ -18,7 +18,7 @@ const { social } = useAppConfig()
       />
     </nuxt-link>
     <nuxt-link
-      aria-label="WDT op Facebook"
+      :aria-label="$t('footer.facebook')"
       :to="social.facebook"
       external
     >

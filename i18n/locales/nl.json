@@ -2,7 +2,7 @@
   "directors": "Regiseur | Regiseurs",
   "authors": "Auteur | Auteurs",
   "search": "Zoeken",
-  "comments": "Geen reacties | Eén reactie | {count} reacties",
+  "comments": "Geen reacties op {title} | Eén reactie op {title} | {count} reacties op {title}",
   "form": {
     "success": "Het formulier is verzonden",
     "comment": "Reactie",
@@ -13,6 +13,57 @@
       "email": {
         "incorrect": "Vul een geldige e-mailadres in."
       }
-    }
+    },
+    "comments": "Reacties",
+    "heading": "Geef een reactie",
+    "submit": "Reactie plaatsen"
+  },
+  "navigation": {
+    "brand": "Toneelvereniging WDT Wageningen",
+    "home": "Home",
+    "about": "Over WDT",
+    "history": "Geschiedenis",
+    "menu": "Menu"
+  },
+  "contact": "Contact",
+  "shows": {
+    "title": "Voorstellingen",
+    "acts": "Aktes",
+    "upcoming": "Volgende voorstelling",
+    "dates": "Speeldata",
+    "buyTickets": "Koop kaarten",
+    "ticketShop": "Ik Ben Aanwezig Shop",
+    "tickets": "Tickets voor {title}"
+  },
+  "activities": {
+    "title": "Agenda",
+    "empty": "Geen activiteit gevonden",
+    "location": "Wilde Wereld",
+    "membersOnly": "Members only",
+    "meeting": "Algemene leden vergadering",
+    "presentation": "Presentatie montagetheater",
+    "shortShow": "Voorstelling korte productie"
+  },
+  "footer": {
+    "newsletter": "Altijd op de hoogte?",
+    "join": "Meespelen bij WDT?",
+    "members": "Voor leden",
+    "membersPage": "Ledenpagina",
+    "follow": "Volg ons op Facebook en Instagram",
+    "instagram": "WDT op Instagram",
+    "facebook": "WDT op Facebook",
+    "subscribe": "Inschrijven op de mailinglist",
+    "learnMore": "Meer weten over WDT",
+    "subject": "Inschrijven voor de wdt nieuwsbrief",
+    "body": "Ik wil me graag inschrijven voor de nieuwsbrief van WDT."
+  },
+  "readMore": "Lees verder",
+  "gallery": {
+    "viewAll": "Bekijk alle foto's",
+    "title": "Foto's van {title}"
+  },
+  "news": {
+    "title": "Nieuws",
+    "other": "Overig nieuws"
   }
 }

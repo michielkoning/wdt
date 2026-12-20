@@ -1,9 +1,11 @@
 <script lang="ts" setup>
 import { CenterWrapper, AppButton } from '@m11g/library'
 
+const { t } = useI18n()
+
 const { email } = useAppConfig()
-const subject = encodeURI('Inschrijven voor de wdt nieuwsbrief')
-const body = encodeURI('Ik wil me graag inschrijven voor de nieuwsbrief van WDT.')
+const subject = encodeURI(t('footer.subject'))
+const body = encodeURI(t('footer.body'))
 </script>
 
 <template>
@@ -11,10 +13,10 @@ const body = encodeURI('Ik wil me graag inschrijven voor de nieuwsbrief van WDT.
     <center-wrapper>
       <ol>
         <li>
-          <h2>Altijd op de hoogte?</h2>
+          <h2>{{ $t('footer.newsletter') }}</h2>
           <div>
             <app-button
-              title="Inschrijven op de mailinglist"
+              :title="$t('footer.subscribe')"
               theme="secondary"
               :href="`mailto:${email}?body=${body}&subject=${subject}`"
               :external="true"
@@ -23,10 +25,10 @@ const body = encodeURI('Ik wil me graag inschrijven voor de nieuwsbrief van WDT.
           </div>
         </li>
         <li>
-          <h2>Meespelen bij WDT?</h2>
+          <h2>{{ $t('footer.join') }}</h2>
           <div>
             <app-button
-              title="Meer weten over WDT"
+              :title="$t('footer.learnMore')"
               theme="secondary"
               to="/over-wdt"
               class="btn"
@@ -37,17 +39,17 @@ const body = encodeURI('Ik wil me graag inschrijven voor de nieuwsbrief van WDT.
           <follow-us />
         </li>
         <li>
-          Contact<br>
+          {{ $t('contact') }}<br>
           <a
             :href="`mailto:${email}`"
             class="link"
           >{{ email }}</a>
 
-          Voor leden<br>
+          {{ $t('footer.members') }}<br>
           <a
             :href="`mailto:${email}`"
             class="link"
-          >Ledenpagina</a>
+          >{{ $t('footer.membersPage') }}</a>
         </li>
       </ol>
     </center-wrapper>

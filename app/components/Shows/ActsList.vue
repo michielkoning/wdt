@@ -6,7 +6,7 @@ defineProps<{
 
 <template>
   <div>
-    <h2>Aktes</h2>
+    <h2>{{ $t('shows.acts') }}</h2>
     <ul>
       <li
         v-for="act in acts"
