@@ -7,7 +7,7 @@ const { data } = await useFetch('/api/upcomingShow')
 <template>
   <center-wrapper v-if="data">
     <block-wrapper>
-      <h1>{{ $t('shows.upcoming') }}</h1>
+      <h1>{{ $t('nextShow') }}</h1>
       <clickable-wrapper
         tag="div"
         :to="$localePath({

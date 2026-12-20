@@ -7,7 +7,7 @@ defineProps<{
 <template>
   <div v-if="dates.length">
     <div class="title">
-      {{ $t('shows.dates') }}
+      {{ $t('performanceDates') }}
     </div>
     <ul>
       <li

@@ -1,69 +1,48 @@
 {
-  "directors": "Regiseur | Regiseurs",
+  "aboutWdt": "Over WDT",
+  "activityLocation": "Wilde Wereld",
+  "acts": "Aktes",
+  "agenda": "Agenda",
   "authors": "Auteur | Auteurs",
-  "search": "Zoeken",
-  "comments": "Geen reacties op {title} | Eén reactie op {title} | {count} reacties op {title}",
-  "form": {
-    "success": "Het formulier is verzonden",
-    "comment": "Reactie",
-    "email": "E-mailadres",
-    "name": "Naam",
-    "error": {
-      "required": "Dit is een verplicht veld.",
-      "email": {
-        "incorrect": "Vul een geldige e-mailadres in."
-      }
-    },
-    "comments": "Reacties",
-    "heading": "Geef een reactie",
-    "submit": "Reactie plaatsen"
-  },
-  "navigation": {
-    "brand": "Toneelvereniging WDT Wageningen",
-    "home": "Home",
-    "about": "Over WDT",
-    "history": "Geschiedenis",
-    "menu": "Menu"
-  },
+  "buyTickets": "Koop kaarten",
+  "comment": "Reactie",
+  "comments": "Reacties",
+  "commentsOnTitle": "Geen reacties op {title} | Eén reactie op {title} | {count} reacties op {title}",
   "contact": "Contact",
-  "shows": {
-    "title": "Voorstellingen",
-    "acts": "Aktes",
-    "upcoming": "Volgende voorstelling",
-    "dates": "Speeldata",
-    "buyTickets": "Koop kaarten",
-    "ticketShop": "Ik Ben Aanwezig Shop",
-    "tickets": "Tickets voor {title}"
-  },
-  "activities": {
-    "title": "Agenda",
-    "empty": "Geen activiteit gevonden",
-    "location": "Wilde Wereld",
-    "membersOnly": "Members only",
-    "meeting": "Algemene leden vergadering",
-    "presentation": "Presentatie montagetheater",
-    "shortShow": "Voorstelling korte productie"
-  },
-  "footer": {
-    "newsletter": "Altijd op de hoogte?",
-    "join": "Meespelen bij WDT?",
-    "members": "Voor leden",
-    "membersPage": "Ledenpagina",
-    "follow": "Volg ons op Facebook en Instagram",
-    "instagram": "WDT op Instagram",
-    "facebook": "WDT op Facebook",
-    "subscribe": "Inschrijven op de mailinglist",
-    "learnMore": "Meer weten over WDT",
-    "subject": "Inschrijven voor de wdt nieuwsbrief",
-    "body": "Ik wil me graag inschrijven voor de nieuwsbrief van WDT."
-  },
+  "directors": "Regiseur | Regiseurs",
+  "emailAddress": "E-mailadres",
+  "followUsOnSocialMedia": "Volg ons op Facebook en Instagram",
+  "forMembers": "Voor leden",
+  "formSubmitted": "Het formulier is verzonden",
+  "history": "Geschiedenis",
+  "home": "Home",
+  "invalidEmailAddress": "Vul een geldige e-mailadres in.",
+  "learnMoreAboutWdt": "Meer weten over WDT",
+  "leaveAComment": "Geef een reactie",
+  "membersOnly": "Members only",
+  "membersPage": "Ledenpagina",
+  "menu": "Menu",
+  "name": "Naam",
+  "news": "Nieuws",
+  "newsletterSignupBody": "Ik wil me graag inschrijven voor de nieuwsbrief van WDT.",
+  "newsletterSignupSubject": "Inschrijven voor de WDT nieuwsbrief",
+  "nextShow": "Volgende voorstelling",
+  "noActivityFound": "Geen activiteit gevonden",
+  "otherNews": "Overig nieuws",
+  "performWithWdt": "Meespelen bij WDT?",
+  "performanceDates": "Speeldata",
+  "photosOf": "Foto's van {title}",
+  "postComment": "Reactie plaatsen",
   "readMore": "Lees verder",
-  "gallery": {
-    "viewAll": "Bekijk alle foto's",
-    "title": "Foto's van {title}"
-  },
-  "news": {
-    "title": "Nieuws",
-    "other": "Overig nieuws"
-  }
+  "requiredField": "Dit is een verplicht veld.",
+  "search": "Zoeken",
+  "shows": "Voorstellingen",
+  "stayInformed": "Altijd op de hoogte?",
+  "subscribeToOurNewsletter": "Inschrijven op de mailinglist",
+  "theatreAssociationName": "Toneelvereniging WDT Wageningen",
+  "ticketShopName": "Ik Ben Aanwezig Shop",
+  "ticketsForShow": "Tickets voor {title}",
+  "viewAllPhotos": "Bekijk alle foto's",
+  "wdtOnFacebook": "WDT op Facebook",
+  "wdtOnInstagram": "WDT op Instagram"
 }

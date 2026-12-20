@@ -3,29 +3,27 @@
 
 import { CenterWrapper } from '@m11g/library'
 
-const { t } = useI18n()
-
 const data: Activity[] = [{
   date: '2026-11-12',
-  title: t('activities.meeting'),
+  title: 'Algemene leden vergadering',
   id: 0,
   slug: '/',
   type: 'post',
 }, {
   date: '2026-12-10',
-  title: t('activities.presentation'),
+  title: 'Presentatie montagetheater',
   id: 2,
   slug: '/',
   type: 'show',
 }, {
   date: '2026-12-10',
-  title: t('activities.shortShow'),
+  title: 'Voorstelling korte productie',
   id: 4,
   slug: '/',
   type: 'show',
 }, {
   date: '2026-12-11',
-  title: t('activities.shortShow'),
+  title: 'Voorstelling korte productie',
   id: 5,
   slug: '/',
   type: 'show',
@@ -38,7 +36,7 @@ const data: Activity[] = [{
     class="wrapper"
   >
     <center-wrapper>
-      <h1>{{ $t('activities.title') }}</h1>
+      <h1>{{ $t('agenda') }}</h1>
       <ul v-if="data.length">
         <li
           v-for="item in data"
@@ -55,18 +53,18 @@ const data: Activity[] = [{
             {{ item.title }}
           </div>
           <div class="location">
-            {{ $t('activities.location') }}
+            {{ $t('activityLocation') }}
           </div>
           <div
             v-if="item.type === 'post'"
             class="members-only"
           >
-            {{ $t('activities.membersOnly') }}
+            {{ $t('membersOnly') }}
           </div>
         </li>
       </ul>
       <p v-else>
-        {{ $t('activities.empty') }}
+        {{ $t('noActivityFound') }}
       </p>
     </center-wrapper>
   </block-wrapper>

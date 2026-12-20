@@ -32,7 +32,7 @@ const { data } = await useFetch('/api/posts', {
   },
 })
 
-const title = computed(() => props.excludeId ? t('news.other') : t('news.title'))
+const title = computed(() => props.excludeId ? t('otherNews') : t('news'))
 </script>
 
 <template>

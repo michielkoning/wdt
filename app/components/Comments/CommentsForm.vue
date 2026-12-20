@@ -13,9 +13,9 @@ const { values, handleSubmit, errors } = useForm({
   name: 'add-comment',
   validationSchema: toTypedSchema(
     z.object({
-      name: z.string().min(1, { error: t('form.error.required') }).default(''),
-      email: z.email({ error: t('form.error.email.incorrect') }).default(''),
-      comment: z.string().min(1, { error: t('form.error.required') }).default(''),
+      name: z.string().min(1, { error: t('requiredField') }).default(''),
+      email: z.email({ error: t('invalidEmailAddress') }).default(''),
+      comment: z.string().min(1, { error: t('requiredField') }).default(''),
     }),
   ),
 })
@@ -42,8 +42,8 @@ const onSubmit = handleSubmit(async () => {
 <template>
   <app-form
     :errors
-    :success-text="$t('form.success')"
-    :button-title="$t('form.submit')"
+    :success-text="$t('formSubmitted')"
+    :button-title="$t('postComment')"
     toolname="add_show_comment"
     tooldescription="Post a comment on the show on this page. Enter your name, email address, and comment."
     method="POST"
@@ -51,7 +51,7 @@ const onSubmit = handleSubmit(async () => {
     @submit-form="onSubmit"
   >
     <form-fieldset
-      :title="$t('form.heading')"
+      :title="$t('leaveAComment')"
       class="fieldset"
       :columns="2"
     >
@@ -60,7 +60,7 @@ const onSubmit = handleSubmit(async () => {
           autocomplete="name"
           name="name"
           toolparamdescription="The name of the person posting the comment."
-          :title="$t('form.name')"
+          :title="$t('name')"
         />
       </div>
       <div class="email">
@@ -69,7 +69,7 @@ const onSubmit = handleSubmit(async () => {
           type="email"
           autocomplete="email"
           toolparamdescription="The email address of the person posting the comment."
-          :title="$t('form.email')"
+          :title="$t('emailAddress')"
         />
       </div>
       <div class="comment">
@@ -78,7 +78,7 @@ const onSubmit = handleSubmit(async () => {
           type="comment"
           rows="4"
           toolparamdescription="The text of the comment about the show."
-          :title="$t('form.comment')"
+          :title="$t('comment')"
         />
       </div>
     </form-fieldset>

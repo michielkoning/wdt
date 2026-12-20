@@ -39,7 +39,7 @@ const title = useTemplateRef('title')
 const page = computed(() => route.query.page ? Number(route.query.page) : 1)
 
 useSeo({
-  title: t('shows.title'),
+  title: t('shows'),
 })
 
 const { start, finish } = useLoadingIndicator()
@@ -86,7 +86,7 @@ watch(page, async () => {
     <block-wrapper>
       <header>
         <h1 ref="title">
-          {{ $t('shows.title') }}
+          {{ $t('shows') }}
         </h1>
         <shows-filter />
       </header>

@@ -60,13 +60,13 @@ onUnmounted(() => {
             name: 'home',
           }"
         >
-          {{ $t('navigation.brand') }}
+          {{ $t('theatreAssociationName') }}
         </nuxt-link-locale>
 
         <button
           class="btn-open"
           popovertarget="menu"
-          :aria-label="$t('navigation.menu')"
+          :aria-label="$t('menu')"
         >
           <icon
             class="icon"
@@ -99,7 +99,7 @@ onUnmounted(() => {
                 }"
                 @click="closePopover"
               >
-                {{ $t('navigation.home') }}
+                {{ $t('home') }}
               </nuxt-link-locale>
             </li>
             <li>
@@ -110,7 +110,7 @@ onUnmounted(() => {
                 }"
                 @click="closePopover"
               >
-                {{ $t('shows.title') }}
+                {{ $t('shows') }}
               </nuxt-link-locale>
             </li>
             <li>
@@ -123,7 +123,7 @@ onUnmounted(() => {
                 }"
                 @click="closePopover"
               >
-                {{ $t('navigation.about') }}
+                {{ $t('aboutWdt') }}
               </nuxt-link-locale>
             </li>
 
@@ -137,7 +137,7 @@ onUnmounted(() => {
                 }"
                 @click="closePopover"
               >
-                {{ $t('navigation.history') }}
+                {{ $t('history') }}
               </nuxt-link-locale>
             </li>
             <li>

@@ -8,8 +8,8 @@ defineProps<{
 
 <template>
   <block-wrapper class="wrapper">
-    <h1>{{ $t('form.comments') }}</h1>
-    <h2>{{ $t('comments', { title }, comments.length) }}</h2>
+    <h1>{{ $t('comments') }}</h1>
+    <h2>{{ $t('commentsOnTitle', { title }, comments.length) }}</h2>
     <ul v-if="comments.length">
       <li
         v-for="item in comments"

@@ -11,8 +11,8 @@ definePageMeta({
 const { t } = useI18n()
 
 useSeoMeta({
-  title: () => t('news.title'),
-  ogTitle: () => t('news.title'),
+  title: () => t('news'),
+  ogTitle: () => t('news'),
 })
 </script>
 

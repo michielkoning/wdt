@@ -4,8 +4,8 @@ import { CenterWrapper, AppButton } from '@m11g/library'
 const { t } = useI18n()
 
 const { email } = useAppConfig()
-const subject = encodeURI(t('footer.subject'))
-const body = encodeURI(t('footer.body'))
+const subject = encodeURI(t('newsletterSignupSubject'))
+const body = encodeURI(t('newsletterSignupBody'))
 </script>
 
 <template>
@@ -13,10 +13,10 @@ const body = encodeURI(t('footer.body'))
     <center-wrapper>
       <ol>
         <li>
-          <h2>{{ $t('footer.newsletter') }}</h2>
+          <h2>{{ $t('stayInformed') }}</h2>
           <div>
             <app-button
-              :title="$t('footer.subscribe')"
+              :title="$t('subscribeToOurNewsletter')"
               theme="secondary"
               :href="`mailto:${email}?body=${body}&subject=${subject}`"
               :external="true"
@@ -25,10 +25,10 @@ const body = encodeURI(t('footer.body'))
           </div>
         </li>
         <li>
-          <h2>{{ $t('footer.join') }}</h2>
+          <h2>{{ $t('performWithWdt') }}</h2>
           <div>
             <app-button
-              :title="$t('footer.learnMore')"
+              :title="$t('learnMoreAboutWdt')"
               theme="secondary"
               to="/over-wdt"
               class="btn"
@@ -45,11 +45,11 @@ const body = encodeURI(t('footer.body'))
             class="link"
           >{{ email }}</a>
 
-          {{ $t('footer.members') }}<br>
+          {{ $t('forMembers') }}<br>
           <a
             :href="`mailto:${email}`"
             class="link"
-          >{{ $t('footer.membersPage') }}</a>
+          >{{ $t('membersPage') }}</a>
         </li>
       </ol>
     </center-wrapper>

@@ -30,7 +30,7 @@ const imageIds = computed(() => {
       <app-button
         commandfor="gallery"
         command="show-modal"
-        :title="$t('gallery.viewAll')"
+        :title="$t('viewAllPhotos')"
       />
     </div>
     <gallery-modal
