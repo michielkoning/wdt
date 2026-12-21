@@ -1,4 +1,12 @@
+import { readFileSync, writeFileSync } from 'node:fs'
+import { parseTOML } from 'confbox/toml'
 import { ofetch } from 'ofetch'
+
+const netlify = parseTOML<{ headers: { for: string, values: Record<string, string> }[] }>(
+  readFileSync(new URL('./netlify.toml', import.meta.url), 'utf8'),
+)
+const csp = netlify.headers.find(rule => rule.for === '/*')?.values['Content-Security-Policy']
+if (!csp) throw new Error('Missing Netlify Content-Security-Policy')
 
 const site = {
   title: 'WDT Toneel',
@@ -95,6 +103,7 @@ export default defineNuxtConfig({
   appConfig: site,
   runtimeConfig: {
     apiUrl: '',
+    csp,
   },
   experimental: {
     viewTransition: true,
@@ -176,6 +185,7 @@ export default defineNuxtConfig({
   telemetry: false,
   hooks: {
     async 'prerender:routes'(ctx: { routes: Set<string> }) {
+      writeFileSync('node_modules/.cache/nuxt/csp-hashes', '')
       const defaultRoutes = [
         '/',
         '/nieuws',

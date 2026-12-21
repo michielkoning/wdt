@@ -25,6 +25,7 @@
     "@nuxtjs/i18n": "^10.8.0",
     "@nuxtjs/stylelint-module": "^5.2.1",
     "@stylistic/stylelint-config": "^5.0.0",
+    "confbox": "0.3.2",
     "eslint": "^10.16.0",
     "eslint-plugin-vue": "^10.13.0",
     "nuxt": "^4.7.1",

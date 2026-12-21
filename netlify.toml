@@ -37,3 +37,12 @@
   for = "/feeds/shows.xml"
   [headers.values]
     Content-Type = "application/rss+xml; charset=utf-8"
+
+# The build plugin adds the hashes emitted by Nuxt during prerendering.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https://www.wdttoneel.nl https://test.wdttoneel.nl; font-src 'self'; connect-src 'self' https://api.iconify.design https://api2.iconify.design; media-src 'self'; frame-src https://shop.ikbenaanwezig.nl; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self'; manifest-src 'self'"
+
+[[plugins]]
+  package = "./netlify/plugins/csp"
