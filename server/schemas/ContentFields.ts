@@ -15,7 +15,7 @@ export const parsedTitle: z.ZodType<string> = renderedText.transform(parseTitle)
 export const summaryFields = {
   id: z.number(),
   title: renderedText,
-  excerpt: renderedText,
+  excerpt: renderedText.transform(text => text.replace(/<[^>]*>/g, '').trim()),
 }
 
 export const featuredMediaFields = {
