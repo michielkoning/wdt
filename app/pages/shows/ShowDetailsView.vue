@@ -12,11 +12,13 @@ definePageMeta({
 
 const route = useRoute()
 
-const { data } = await useFetch('/api/show', {
+const { data, error } = await useFetch('/api/show', {
   query: {
     slug: route.params.slug,
   },
 })
+
+usePageFetchError(error)
 
 const directors = computed(() => {
   if (!data.value) {

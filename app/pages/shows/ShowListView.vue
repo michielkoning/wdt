@@ -44,7 +44,7 @@ useSeo({
 
 const { start, finish } = useLoadingIndicator()
 
-const { data, execute } = await useFetch('/api/shows', {
+const { data, error, execute } = await useFetch('/api/shows', {
   query: {
     page,
     search,
@@ -52,6 +52,8 @@ const { data, execute } = await useFetch('/api/shows', {
     authors,
   },
 })
+
+usePageFetchError(error)
 
 watch([search, directors, authors], async () => {
   if (page.value > 1) {
