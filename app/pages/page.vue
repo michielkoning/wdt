@@ -24,6 +24,8 @@ useSeo({
   title: data.value?.title,
   description: data.value?.excerpt,
   image: data.value?.image,
+  publishedAt: data.value?.publishedAt,
+  modifiedAt: data.value?.modifiedAt,
 })
 </script>
 

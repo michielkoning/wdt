@@ -1,9 +1,12 @@
 import { z } from 'zod'
 import { ImageSchema } from '~~/server/schemas/ImageSchema'
+import { WordPressDateSchema } from '~~/server/schemas/WordPressDateSchema'
 
 export const PageSchema: z.ZodType<Page | undefined> = z.array(
   z.object({
     id: z.number(),
+    date_gmt: WordPressDateSchema,
+    modified_gmt: WordPressDateSchema,
     title: z.object({
       rendered: z.string(),
     }),
@@ -21,6 +24,8 @@ export const PageSchema: z.ZodType<Page | undefined> = z.array(
   }).transform((item) => {
     return {
       id: item.id,
+      publishedAt: item.date_gmt,
+      modifiedAt: item.modified_gmt,
       title: item.title.rendered,
       excerpt: item.excerpt.rendered,
       content: item.content.rendered,

@@ -1,14 +1,16 @@
+import type { WebPage } from 'schema-dts'
+
 export const useSeo = ({
   title,
   description,
   image,
-  articleModifiedTime,
+  publishedAt,
+  modifiedAt,
 }: {
   title?: string
   description?: string
   image?: Image
-  articleModifiedTime?: string
-}) => {
+} & Partial<PublicationDates>) => {
   const seoImage = computed(() => {
     if (!image) {
       return
@@ -31,6 +33,29 @@ export const useSeo = ({
     twitterTitle: () => title,
     twitterDescription: () => description,
     twitterImage: () => seoImage.value,
-    articleModifiedTime: () => articleModifiedTime,
+    articlePublishedTime: () => publishedAt,
+    articleModifiedTime: () => modifiedAt,
   })
+
+  if (publishedAt && modifiedAt) {
+    const { url } = useAppConfig()
+    const pageUrl = new URL(useRoute().path, url).href
+    const page = {
+      '@type': 'WebPage',
+      '@id': `${pageUrl}#webpage`,
+      'url': pageUrl,
+      'name': title,
+      'isPartOf': { '@id': `${url}#website` },
+      'datePublished': publishedAt,
+      'dateModified': modifiedAt,
+    } satisfies WebPage
+
+    useHead({
+      script: [{
+        key: 'page-schema',
+        type: 'application/ld+json',
+        innerHTML: JSON.stringify({ '@context': 'https://schema.org', ...page }).replace(/</g, '\\u003c'),
+      }],
+    })
+  }
 }

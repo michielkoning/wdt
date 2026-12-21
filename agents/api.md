@@ -10,4 +10,12 @@ Follow a field from request to consumer before changing its shape. The productio
 4. Check [shared show types](../shared/types/Shows.ts) and consumers. List items contain act titles while detail records contain full acts. Review [ShowSchema.ts](../server/schemas/ShowSchema.ts) separately. Reuse [image schemas](../server/schemas/ImageSchema.ts) for media.
 5. Check both the [list view](../app/pages/shows/ShowListView.vue) and the [RSS handler](../server/routes/feeds/shows.xml.ts) when fields they use change. For upcoming shows and activities, use the corresponding overview endpoint with `upcoming=true`. Request `pageSize=1` for the next show and read `items[0]`.
 
+## Publication dates
+
+The [detail types](../shared/types/PublicationDates.ts) use WordPress publication and modification timestamps. Request both GMT fields in each detail endpoint and validate them with [WordPressDateSchema](../server/schemas/WordPressDateSchema.ts). Keep the original local post `date` for existing consumers. An overview may return fewer fields than a detail record.
+
+Verify that [useSeo](../app/composables/useSeo.ts) emits matching `article:published_time` and `article:modified_time` values and a single WebPage with `datePublished` and `dateModified`. Check the initial HTML and client navigation back to a list. For sitemap entries, use the content modification time and avoid substituting the build time.
+
+## Endpoint checks
+
 Test a populated response, an empty result and invalid input. For cached handlers, repeat requests with different query values and check that each returns the right data. See [delivery](delivery.md) for other caches.

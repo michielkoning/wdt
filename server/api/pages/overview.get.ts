@@ -5,7 +5,7 @@ const querySchema = z.object({
   parentId: z.coerce.number().int().nonnegative(),
 })
 
-export default defineCachedEventHandler(async (event): Promise<Page[]> => {
+export default defineCachedEventHandler(async (event): Promise<PageListItem[]> => {
   const query = await getValidatedQuery(event, querySchema.parse)
 
   const url = getUrl({

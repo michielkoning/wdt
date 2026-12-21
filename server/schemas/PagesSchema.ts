@@ -1,6 +1,6 @@
 import { z } from 'zod'
 
-export const PagesSchema: z.ZodType<Page[]> = z.array(
+export const PagesSchema: z.ZodType<PageListItem[]> = z.array(
   z.object({
     id: z.number(),
     title: z.object({

@@ -1,12 +1,13 @@
 import { z } from 'zod'
 import { acfImageSchema, ImageSchema } from '~~/server/schemas/ImageSchema'
+import { WordPressDateSchema } from '~~/server/schemas/WordPressDateSchema'
 
 export const ShowsSchema: z.ZodType<ShowList> = z.object({
   totalPages: z.coerce.number(),
   items: z.array(
     z.object({
       id: z.number(),
-      date_gmt: z.string().transform(value => `${value}Z`).pipe(z.iso.datetime()),
+      date_gmt: WordPressDateSchema,
       title: z.object({
         rendered: z.string(),
       }).transform(val => parseTitle(val.rendered)),

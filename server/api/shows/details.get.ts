@@ -13,7 +13,7 @@ export default defineCachedEventHandler(async (event): Promise<Show> => {
     slug,
     image: true,
     type: 'shows',
-    fields: ['title', 'content', 'acf', 'excerpt'],
+    fields: ['date_gmt', 'modified_gmt', 'title', 'content', 'acf', 'excerpt'],
   })
 
   const response = await $fetch(url)

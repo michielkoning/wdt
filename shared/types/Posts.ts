@@ -6,7 +6,7 @@ type PostBase = {
   date: string
 }
 
-export type Post = PostBase & {
+export type Post = PostBase & PublicationDates & {
   content: string
 }
 

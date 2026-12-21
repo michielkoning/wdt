@@ -7,7 +7,7 @@ type ShowBase = {
   banner?: Image
 }
 
-export type Show = ShowBase & {
+export type Show = ShowBase & PublicationDates & {
   content: string
   directors: Taxonomy[]
   authors: Taxonomy[]

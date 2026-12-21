@@ -1,9 +1,12 @@
 import { z } from 'zod'
 import { ImageSchema } from '~~/server/schemas/ImageSchema'
+import { WordPressDateSchema } from '~~/server/schemas/WordPressDateSchema'
 
 export const PostSchema: z.ZodType<Post | undefined> = z.array(
   z.object({
     id: z.number(),
+    date_gmt: WordPressDateSchema,
+    modified_gmt: WordPressDateSchema,
     title: z.object({
       rendered: z.string(),
     }),
@@ -24,6 +27,8 @@ export const PostSchema: z.ZodType<Post | undefined> = z.array(
       content: item.content.rendered,
       excerpt: item.excerpt.rendered,
       id: item.id,
+      publishedAt: item.date_gmt,
+      modifiedAt: item.modified_gmt,
       title: item.title.rendered,
       date: item.date,
       image: getFeaturedImage(item._embedded['wp:featuredmedia']),
