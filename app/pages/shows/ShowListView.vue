@@ -44,40 +44,40 @@ useSeo({
 
 const { start, finish } = useLoadingIndicator()
 
-const { data, execute } = await useFetch('/api/shows', {
-  query: {
-    page,
-    search,
-    directors,
-    authors,
-  },
+const keyword = ref(search.value)
+
+watch(search, (value, _, onCleanup) => {
+  const timer = setTimeout(() => {
+    keyword.value = value
+  }, 300)
+  onCleanup(() => clearTimeout(timer))
 })
 
-watch([search, directors, authors], async () => {
-  if (page.value > 1) {
-    await navigateTo({
-      query: {
-        page: 1,
-      },
+const filters = computed(() => ({
+  search: keyword.value,
+  directors: directors.value,
+  authors: authors.value,
+}))
 
-    }, {
-      replace: true,
-    })
+// Apply the new filters and the page reset in a single request.
+const query = shallowRef({ page: page.value, ...filters.value })
+const { data, status } = await useFetch('/api/shows', { query })
+
+watch([page, filters], async ([currentPage, currentFilters], [previousPage, previousFilters]) => {
+  if (currentFilters !== previousFilters && currentPage > 1) {
+    await navigateTo({ query: { ...route.query, page: 1 } }, { replace: true })
+    return
   }
-  start()
-  await execute()
-  finish()
+
+  query.value = { page: currentPage, ...currentFilters }
+  if (currentPage !== previousPage) {
+    title.value?.scrollIntoView({ behavior: 'smooth' })
+  }
 })
 
-watch(page, async () => {
-  start()
-  await execute()
-  if (import.meta.client && title.value) {
-    title.value.scrollIntoView({
-      behavior: 'smooth',
-    })
-  }
-  finish()
+watch(status, (value) => {
+  if (value === 'pending') start()
+  else finish()
 })
 </script>
 
