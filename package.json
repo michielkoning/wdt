@@ -48,7 +48,7 @@
   },
   "dependencies": {
     "@m11g/library": "^0.0.45",
-    "@netlify/blobs": "^11.1.12",
+    "@netlify/blobs": "^11.1.14",
     "@vee-validate/i18n": "^4.15.1",
     "@vee-validate/nuxt": "^4.15.1",
     "@vee-validate/zod": "^4.15.1",
