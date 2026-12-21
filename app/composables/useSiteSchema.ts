@@ -30,8 +30,7 @@ export const useSiteSchema = () => {
     url,
     'inLanguage': language,
     'publisher': {
-      '@id':
-          groupId,
+      '@id': groupId,
     },
     'description': siteDescription,
   }

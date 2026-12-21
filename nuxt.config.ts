@@ -278,6 +278,7 @@ export default defineNuxtConfig({
     strategy: 'prefix_except_default',
     customRoutes: 'meta',
     experimental: {
+      typedOptionsAndMessages: 'default',
       strictSeo: true,
     },
     defaultLocale: site.language,

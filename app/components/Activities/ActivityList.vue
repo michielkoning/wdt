@@ -53,7 +53,7 @@ const data: Activity[] = [{
             {{ item.title }}
           </div>
           <div class="location">
-            {{ $t('activityLocation') }}
+            Wilde Wereld
           </div>
           <div
             v-if="item.type === 'post'"
