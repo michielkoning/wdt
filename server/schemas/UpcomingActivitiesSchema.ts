@@ -1,11 +1,10 @@
 import { z } from 'zod'
+import { parsedTitle } from '~~/server/schemas/ContentFields'
 
 export const UpcomingActivitiesSchema: z.ZodType<Activity[]> = z.array(
   z.object({
     id: z.number(),
-    title: z.object({
-      rendered: z.string(),
-    }).transform(val => parseTitle(val.rendered)),
+    title: parsedTitle,
     acf: z.object({
       date: z.string(),
     }),

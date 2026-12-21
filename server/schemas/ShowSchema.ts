@@ -1,23 +1,14 @@
 import { z } from 'zod'
-import { acfImageSchema, ImageSchema } from '~~/server/schemas/ImageSchema'
-import { WordPressDateSchema } from '~~/server/schemas/WordPressDateSchema'
+import { detailFields, featuredMediaFields, parsedTitle, publicationDates, renderedText } from '~~/server/schemas/ContentFields'
+import { acfImageSchema } from '~~/server/schemas/ImageSchema'
+import { showFields } from '~~/server/schemas/ShowFields'
 
 export const ShowSchema: z.ZodType<Show | undefined> = z.array(
   z.object({
-    id: z.number(),
-    date_gmt: WordPressDateSchema,
-    modified_gmt: WordPressDateSchema,
-    title: z.object({
-      rendered: z.string(),
-    }).transform(val => parseTitle(val.rendered)),
-    content: z.object({
-      rendered: z.string(),
-    }),
-    excerpt: z.object({
-      rendered: z.string(),
-    }),
+    ...detailFields,
+    title: parsedTitle,
     _embedded: z.object({
-      'wp:featuredmedia': z.array(ImageSchema).default([]),
+      ...featuredMediaFields,
       'wp:term': z.array(
         z.array(
           z.object({
@@ -31,65 +22,14 @@ export const ShowSchema: z.ZodType<Show | undefined> = z.array(
           z.object({
             id: z.number(),
             author_name: z.string(),
-            content: z.object({
-              rendered: z.string(),
-            }),
+            content: renderedText,
             date: z.string(),
           })))
         .transform(val => val.flat()).default([]),
-    }).default({
-      'wp:featuredmedia': [],
-      'wp:term': [],
-      'replies': [],
-    }),
+    }).prefault({}),
     acf: z.object({
-      gallery: z.literal(false).or(z.array(
-        acfImageSchema,
-      ))
-        .transform((val) => {
-          if (val === false) {
-            return []
-          }
-          return val
-        }),
-
-      acts: z.literal(false).or(z.array(
-        z.object({
-          title: z.string(),
-          content: z.string(),
-          authors: z.preprocess(val => val === false ? [] : val, z.array(z.object({
-            term_id: z.number(),
-            name: z.string(),
-          }).transform((val) => {
-            return {
-              value: val.term_id,
-              title: val.name,
-            }
-          }))),
-        }),
-      )).transform((val) => {
-        if (val === false) {
-          return []
-        }
-        return val
-      }),
-      dates: z.literal(false).or(z.array(z.object({
-        date: z.string(),
-      })))
-        .transform((val) => {
-          if (val === false) {
-            return []
-          }
-          return val
-        }),
-      banner: z.literal(false).or(
-        acfImageSchema)
-        .transform((val) => {
-          if (val === false) {
-            return undefined
-          }
-          return val
-        }),
+      ...showFields,
+      gallery: z.literal(false).or(z.array(acfImageSchema)).transform(value => value || []),
       tickets_url: z.literal('').or(
         z.url())
         .transform((val) => {
@@ -102,11 +42,10 @@ export const ShowSchema: z.ZodType<Show | undefined> = z.array(
   }).transform((item) => {
     return {
       id: item.id,
-      publishedAt: item.date_gmt,
-      modifiedAt: item.modified_gmt,
+      ...publicationDates(item),
       title: item.title,
-      excerpt: item.excerpt.rendered,
-      content: item.content.rendered,
+      excerpt: item.excerpt,
+      content: item.content,
       image: getFeaturedImage(item._embedded['wp:featuredmedia']),
       directors: item._embedded['wp:term'].filter(item => item.taxonomy === 'director').map((taxonomy) => {
         return {
@@ -127,17 +66,12 @@ export const ShowSchema: z.ZodType<Show | undefined> = z.array(
         return {
           id: item.id,
           author: item.author_name,
-          content: item.content.rendered,
+          content: item.content,
           date: item.date,
         }
       }),
       ticketsUrl: item.acf.tickets_url,
-      dates: item.acf.dates.map(item => item.date),
+      dates: item.acf.dates,
     }
   }),
-).transform((val) => {
-  if (val.length) {
-    return val[0]
-  }
-  return undefined
-})
+).transform(items => items[0])
