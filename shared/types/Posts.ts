@@ -1,20 +1,9 @@
-type PostBase = {
-  id: number
-  title: string
-  excerpt: string
-  image?: Image
+type PostDate = {
   date: string
 }
 
-export type Post = PostBase & PublicationDates & {
-  content: string
-}
+export type Post = ContentDetail & PostDate
 
-export type PostListItem = PostBase & {
-  slug: string
-}
+export type PostListItem = ContentListItem & PostDate
 
-export type PostList = {
-  items: PostListItem[]
-  totalPages: number
-}
+export type PostList = PaginatedList<PostListItem>

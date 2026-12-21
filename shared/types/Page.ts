@@ -1,10 +1,5 @@
-export type PageListItem = {
-  id: number
-  title: string
-  excerpt: string
+export type PageListItem = ContentSummary & {
   content: string
 }
 
-export type Page = PageListItem & PublicationDates & {
-  image?: Image
-}
+export type Page = ContentDetail
