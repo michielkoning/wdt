@@ -38,11 +38,27 @@
   [headers.values]
     Content-Type = "application/rss+xml; charset=utf-8"
 
-# The build plugin adds the hashes emitted by Nuxt during prerendering.
+# Static responses only. Nitro-rendered HTML needs separate enforcement.
+# Nuxt emits an inline import map, configuration and date formatting scripts.
+# Inline styles support Nuxt and WordPress. Iconify supplies library icons.
+# WDT hosts uploads and the ticket shop opens in a frame.
 [[headers]]
   for = "/*"
   [headers.values]
-    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https://www.wdttoneel.nl https://test.wdttoneel.nl; font-src 'self'; connect-src 'self' https://api.iconify.design https://api2.iconify.design; media-src 'self'; frame-src https://shop.ikbenaanwezig.nl; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self'; manifest-src 'self'"
-
-[[plugins]]
-  package = "./netlify/plugins/csp"
+    Content-Security-Policy = """\
+      default-src 'self'; \
+      script-src 'self'; \
+      script-src-elem 'self' 'unsafe-inline'; \
+      script-src-attr 'none'; \
+      style-src 'self' 'unsafe-inline'; \
+      img-src 'self' https://www.wdttoneel.nl https://test.wdttoneel.nl; \
+      font-src 'self'; \
+      connect-src 'self' https://api.iconify.design https://api2.iconify.design; \
+      media-src 'self'; \
+      frame-src https://shop.ikbenaanwezig.nl; \
+      frame-ancestors 'none'; \
+      object-src 'none'; \
+      base-uri 'self'; \
+      form-action 'self'; \
+      worker-src 'self'; \
+      manifest-src 'self'"""
