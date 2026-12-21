@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { acfImageSchema, ImageSchema } from '~~/shared/schemas/ImageSchema'
+import { acfImageSchema, ImageSchema } from '~~/server/schemas/ImageSchema'
 
 export const ShowsSchema: z.ZodType<ShowList> = z.object({
   totalPages: z.coerce.number(),

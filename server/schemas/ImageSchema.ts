@@ -1,4 +1,4 @@
-import z from 'zod'
+import { z } from 'zod'
 
 const size = z.object({
   source_url: z.string(),
@@ -6,14 +6,10 @@ const size = z.object({
   height: z.number(),
 })
 
-const getSrcset = (images: { url: string, width: number }[]) => {
-  const srcset = images.map((image) => {
-    return `${image.url} ${image.width}w`
-  })
-  return srcset.filter(i => i !== undefined).join()
-}
+const getSrcset = (images: Pick<Image, 'src' | 'width'>[]) =>
+  images.map(image => `${image.src} ${image.width}w`).join(',')
 
-export const acfImageSchema = z.object({
+export const acfImageSchema: z.ZodType<Image> = z.object({
   id: z.number(),
   width: z.number(),
   height: z.number(),
@@ -32,15 +28,15 @@ export const acfImageSchema = z.object({
     '2048x2048-width': z.number(),
   }).transform((val) => {
     return getSrcset([
-      { url: val['medium'], width: val['medium-width'] },
-      { url: val['medium_large'], width: val['medium_large-width'] },
-      { url: val['large'], width: val['large-width'] },
-      { url: val['1536x1536'], width: val['1536x1536-width'] },
-      { url: val['2048x2048'], width: val['2048x2048-width'] },
+      { src: val['medium'], width: val['medium-width'] },
+      { src: val['medium_large'], width: val['medium_large-width'] },
+      { src: val['large'], width: val['large-width'] },
+      { src: val['1536x1536'], width: val['1536x1536-width'] },
+      { src: val['2048x2048'], width: val['2048x2048-width'] },
     ])
   }),
 }).transform((val) => {
-  const result: Image = {
+  return {
     id: val.id,
     alt: val.alt,
     width: val.width,
@@ -48,10 +44,9 @@ export const acfImageSchema = z.object({
     src: val.url,
     srcset: val.sizes,
   }
-  return result
 })
 
-export const ImageSchema = z.object({
+export const ImageSchema: z.ZodType<Image> = z.object({
   id: z.number(),
   alt_text: z.string().default(''),
   media_details: z.object({
@@ -63,32 +58,9 @@ export const ImageSchema = z.object({
       large: size.optional(),
       full: size.optional(),
     }).transform((val) => {
-      const images: { url: string, width: number }[] = []
-      if (val.medium) {
-        images.push({
-          url: val.medium.source_url,
-          width: val.medium.width,
-        })
-      }
-      if (val.medium_large) {
-        images.push({
-          url: val.medium_large.source_url,
-          width: val.medium_large.width,
-        })
-      }
-
-      if (val.large) {
-        images.push({
-          url: val.large.source_url,
-          width: val.large.width,
-        })
-      }
-      if (val.full) {
-        images.push({
-          url: val.full.source_url,
-          width: val.full.width,
-        })
-      }
+      const images = [val.medium, val.medium_large, val.large, val.full]
+        .filter(image => image !== undefined)
+        .map(image => ({ src: image.source_url, width: image.width }))
       return getSrcset(images)
     }),
   }),

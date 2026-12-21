@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { ImageSchema } from '~~/shared/schemas/ImageSchema'
+import { ImageSchema } from '~~/server/schemas/ImageSchema'
 
 export const PostsSchema: z.ZodType<PostList> = z.object({
   totalPages: z.coerce.number(),

@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { ImageSchema } from '~~/shared/schemas/ImageSchema'
+import { ImageSchema } from '~~/server/schemas/ImageSchema'
 
 export const PostSchema: z.ZodType<Post | undefined> = z.array(
   z.object({
