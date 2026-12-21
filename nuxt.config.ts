@@ -100,7 +100,7 @@ export default defineNuxtConfig({
     viewTransition: true,
     webmcp: true,
   },
-  compatibilityDate: '2065-07-15',
+  compatibilityDate: '2025-07-15',
   nitro: {
 
     prerender: {
