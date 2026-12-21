@@ -1,8 +1,10 @@
 <script lang="ts" setup>
 import { AppButton, AppDialog, CenterWrapper } from '@m11g/library'
+import { SlugSchema } from '~~/shared/schemas/SlugSchema'
 
 definePageMeta({
   name: 'show',
+  validate: route => SlugSchema.safeParse(route.params.slug).success,
   i18n: {
     paths: {
       nl: '/voorstellingen/[slug]',
@@ -12,7 +14,7 @@ definePageMeta({
 
 const route = useRoute()
 
-const { data } = await useFetch('/api/show', {
+const { data } = await useFetch('/api/shows/details', {
   query: {
     slug: route.params.slug,
   },

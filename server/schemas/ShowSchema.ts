@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import { acfImageSchema, ImageSchema } from '~~/shared/schemas/ImageSchema'
 
-export const ShowSchema = z.array(
+export const ShowSchema: z.ZodType<Show | undefined> = z.array(
   z.object({
     id: z.number(),
     title: z.object({
@@ -96,7 +96,7 @@ export const ShowSchema = z.array(
           return val
         }),
     }),
-  }).transform((item): Show => {
+  }).transform((item) => {
     return {
       id: item.id,
       title: item.title,

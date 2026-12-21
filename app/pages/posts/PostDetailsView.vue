@@ -1,8 +1,10 @@
 <script lang="ts" setup>
 import { CenterWrapper } from '@m11g/library'
+import { SlugSchema } from '~~/shared/schemas/SlugSchema'
 
 definePageMeta({
   name: 'post',
+  validate: route => SlugSchema.safeParse(route.params.slug).success,
   i18n: {
     paths: {
       nl: '/nieuws/[slug]',
@@ -12,7 +14,7 @@ definePageMeta({
 
 const route = useRoute()
 
-const { data } = await useFetch('/api/post', {
+const { data } = await useFetch('/api/posts/details', {
   query: {
     slug: route.params.slug,
   },

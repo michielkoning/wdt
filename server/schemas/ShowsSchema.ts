@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import { acfImageSchema, ImageSchema } from '~~/shared/schemas/ImageSchema'
 
-export const ShowsSchema = z.object({
+export const ShowsSchema: z.ZodType<ShowList> = z.object({
   totalPages: z.coerce.number(),
   items: z.array(
     z.object({
@@ -60,7 +60,7 @@ export const ShowsSchema = z.object({
           }),
         }),
     }),
-  ).transform(val => val.map((item): ShowListItem => {
+  ).transform(val => val.map((item) => {
     return {
       id: item.id,
       link: item.link,

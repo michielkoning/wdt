@@ -35,7 +35,7 @@ Open [localhost:3000](http://localhost:3000).
 
 To test Netlify features locally, install the Netlify CLI and run `pnpm dev:netlify` instead of `pnpm dev`. Open the URL printed by `netlify dev`.
 
-The development OpenAPI spec is available at `/_openapi.json`. Use `GET /api/shows` for the paginated production archive and `GET /api/shows/{slug}` for a single production. The site also serves an RSS feed at `/feeds/shows.xml`.
+The development OpenAPI spec is available at `/_openapi.json`. Use `GET /api/shows/overview` for the paginated production archive and `GET /api/shows/details?slug={slug}` for a single production. The site also serves an RSS feed at `/feeds/shows.xml`.
 
 ## Build and deployment
 

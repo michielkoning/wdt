@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import { ImageSchema } from '~~/shared/schemas/ImageSchema'
 
-export const PostSchema = z.array(
+export const PostSchema: z.ZodType<Post | undefined> = z.array(
   z.object({
     id: z.number(),
     title: z.object({

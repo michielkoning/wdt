@@ -20,7 +20,7 @@ export default defineEventHandler(async (event) => {
     },
   })
 
-  const shows = await $fetch('/api/shows')
+  const shows = await $fetch('/api/shows/overview')
 
   for (const show of shows.items) {
     feed.addItem({

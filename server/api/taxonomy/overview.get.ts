@@ -1,20 +1,15 @@
-import { safeParse, z } from 'zod'
-import { TaxonomySchema } from '../schemas/TaxonomySchema'
+import { z } from 'zod'
+import { TaxonomySchema } from '~~/server/schemas/TaxonomySchema'
 
 const querySchema = z.object({
   type: z.literal(['authors', 'directors']),
 })
 
 export default defineCachedEventHandler(async (event): Promise<Taxonomy[]> => {
-  const query = await getValidatedQuery(event, input => safeParse(querySchema, input))
+  const { type } = await getValidatedQuery(event, querySchema.parse)
 
-  if (!query.success) {
-    throw createError({
-      message: z.prettifyError(query.error),
-    })
-  }
   const url = getUrl({
-    type: query.data.type,
+    type,
     fields: ['name'],
     pageSize: 99,
   })

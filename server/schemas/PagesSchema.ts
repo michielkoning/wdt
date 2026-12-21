@@ -12,7 +12,7 @@ export const PagesSchema: z.ZodType<Page[]> = z.array(
     content: z.object({
       rendered: z.string(),
     }),
-  }).transform((item): Page => {
+  }).transform((item) => {
     return {
       id: item.id,
       title: item.title,

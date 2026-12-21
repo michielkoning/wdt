@@ -5,7 +5,7 @@ const props = defineProps<{
   parentId: number
 }>()
 
-const { data } = await useFetch('/api/pages', {
+const { data } = await useFetch('/api/pages/overview', {
   query: {
     parentId: props.parentId,
   },

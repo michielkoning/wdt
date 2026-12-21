@@ -1,6 +1,6 @@
 import { z } from 'zod'
 
-export const UpcomingActivitiesSchema = z.array(
+export const UpcomingActivitiesSchema: z.ZodType<Activity[]> = z.array(
   z.object({
     id: z.number(),
     title: z.object({
@@ -10,13 +10,13 @@ export const UpcomingActivitiesSchema = z.array(
       date: z.string(),
     }),
     slug: z.string(),
-  }).transform((item): Activity => {
+  }).transform((item) => {
     return {
       slug: item.slug,
       id: item.id,
       title: item.title,
       date: item.acf.date,
       type: 'post',
-    }
+    } satisfies Activity
   }),
 )

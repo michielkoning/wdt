@@ -1,9 +1,16 @@
-export type PostListItem = {
+type PostBase = {
   id: number
   title: string
   excerpt: string
   image?: Image
   date: string
+}
+
+export type Post = PostBase & {
+  content: string
+}
+
+export type PostListItem = PostBase & {
   slug: string
 }
 

@@ -18,7 +18,7 @@ export const PageSchema: z.ZodType<Page | undefined> = z.array(
     }).default({
       'wp:featuredmedia': [],
     }),
-  }).transform((item): Page => {
+  }).transform((item) => {
     return {
       id: item.id,
       title: item.title.rendered,

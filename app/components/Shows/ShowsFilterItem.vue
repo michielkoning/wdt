@@ -5,11 +5,10 @@ const props = defineProps<{
   type: 'directors' | 'authors'
 }>()
 
-const { data } = await useFetch('/api/taxonomy', {
+const { data } = await useFetch('/api/taxonomy/overview', {
   query: {
-    type: props.type,
+    type: toRef(props, 'type'),
   },
-
 })
 
 const baseOption = {

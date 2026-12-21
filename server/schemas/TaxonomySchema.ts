@@ -1,6 +1,6 @@
 import { z } from 'zod'
 
-export const TaxonomySchema = z.array(
+export const TaxonomySchema: z.ZodType<Taxonomy[]> = z.array(
   z.object({
     id: z.number(),
     name: z.string(),
