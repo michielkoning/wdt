@@ -45,10 +45,9 @@ defineProps<PostListItem & { imageSizes: string }>()
           month="long"
           day="numeric"
         />
-        <div
-          class="text"
-          v-html="excerpt"
-        />
+        <p class="text">
+          {{ excerpt }}
+        </p>
       </div>
       <div class="read-more-wrapper">
         <read-more class="read-more" />

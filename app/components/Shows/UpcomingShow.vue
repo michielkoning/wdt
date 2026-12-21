@@ -42,7 +42,9 @@ const show = computed(() => data.value?.items[0])
                 {{ show.title }}
               </nuxt-link-locale>
             </h2>
-            <div v-html="show.excerpt" />
+            <p>
+              {{ show.excerpt }}
+            </p>
             <app-button
               :to="$localeRoute({
                 name: 'show',

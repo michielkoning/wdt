@@ -5,7 +5,5 @@ defineProps<{
 </script>
 
 <template>
-  <div
-    v-html="text"
-  />
+  <div v-html="text" />
 </template>

@@ -77,7 +77,9 @@ useSeo({
           <div
             class="meta"
           >
-            <div v-html="data.excerpt" />
+            <p>
+              {{ data.excerpt }}
+            </p>
             <dl>
               <template v-if="directors.length">
                 <dt>{{ $t('directors', directors.length) }}</dt>
