@@ -213,7 +213,7 @@ export default defineNuxtConfig({
             suffix = `/nieuws/`
           }
 
-          const routes = response._data.map((r: { link: string }) => r.link.replace(baseUrl, suffix))
+          const routes = response._data.map((r: { link: string }) => r.link.replace('https://wdttoneel.netlify.app', suffix))
 
           const prerenderedRouters = routes.filter((r: string) => {
             const excludeUrls = [
