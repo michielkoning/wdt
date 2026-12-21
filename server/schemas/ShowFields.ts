@@ -1,19 +1,23 @@
 import { z } from 'zod'
 import { acfImageSchema } from '~~/server/schemas/ImageSchema'
 
-const acts: z.ZodType<Act[]> = z.literal(false).or(z.array(z.object({
+const author: z.ZodType<Taxonomy> = z.object({
+  term_id: z.number(),
+  name: z.string(),
+}).transform(item => ({ value: item.term_id, title: item.name }))
+
+const act: z.ZodType<Act> = z.object({
   title: z.string(),
   content: z.string(),
-  authors: z.preprocess(value => value === false ? [] : value, z.array(z.object({
-    term_id: z.number(),
-    name: z.string(),
-  }).transform(author => ({ value: author.term_id, title: author.name })))),
-}))).transform(value => value || [])
+  authors: z.preprocess(value => value === false ? [] : value, z.array(author)),
+})
+
+const performanceDate: z.ZodType<string> = z.object({
+  date: z.string(),
+}).transform(item => item.date)
 
 export const showFields = {
-  acts,
-  dates: z.literal(false).or(z.array(z.object({
-    date: z.string(),
-  }))).transform(value => value === false ? [] : value.map(item => item.date)),
+  acts: z.literal(false).or(z.array(act)).transform(value => value || []),
+  dates: z.literal(false).or(z.array(performanceDate)).transform(value => value || []),
   banner: z.literal(false).or(acfImageSchema).transform(value => value || undefined),
 }

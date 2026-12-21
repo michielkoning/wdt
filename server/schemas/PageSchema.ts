@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { detailFields, publicationDates } from '~~/server/schemas/ContentFields'
+import { detailFields } from '~~/server/schemas/ContentFields'
 
 export const PageSchema: z.ZodType<Page | undefined> = z.array(
   z.object(detailFields).transform(item => ({

@@ -6,7 +6,11 @@ export const renderedText: z.ZodType<string> = z.object({
   rendered: z.string(),
 }).transform(value => value.rendered)
 
-export const parsedTitle: z.ZodType<string> = renderedText.transform(value => parseTitle(value))
+const parseTitle = (title: string) => {
+  return title.replaceAll('&#038;', '&').replaceAll('&#8211;', '–')
+}
+
+export const parsedTitle: z.ZodType<string> = renderedText.transform(parseTitle)
 
 export const summaryFields = {
   id: z.number(),
@@ -38,8 +42,4 @@ export const listItemFields = {
 
 export const paginationFields = {
   totalPages: z.coerce.number(),
-}
-
-export function publicationDates(item: { date_gmt: string, modified_gmt: string }): PublicationDates {
-  return { publishedAt: item.date_gmt, modifiedAt: item.modified_gmt }
 }

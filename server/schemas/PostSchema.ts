@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { detailFields, publicationDates } from '~~/server/schemas/ContentFields'
+import { detailFields } from '~~/server/schemas/ContentFields'
 
 export const PostSchema: z.ZodType<Post | undefined> = z.array(
   z.object({ ...detailFields, date: z.string() }).transform(item => ({
