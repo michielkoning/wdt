@@ -17,7 +17,7 @@
 
 Read the relevant guides before editing. Follow more than one when a change crosses layers.
 
-- [Pages and components](agents/app.md) covers Dutch routes, UI, styling and filters.
+- [Pages and components](agents/app.md) covers Dutch routes, [page error handling](agents/app.md#page-error-handling), UI, styling and filters.
 - [Nitro and WordPress](agents/api.md) traces requests, ACF transformations, shared types and RSS consumers.
 - [Prerendering, caching and deployment](agents/delivery.md) covers build routes, Nitro, the service worker and Netlify.
 

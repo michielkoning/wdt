@@ -19,3 +19,11 @@ The [news](../app/pages/posts.vue) and [productions](../app/pages/shows.vue) par
 - Place feature components alongside their peers in [app/components](../app/components/). Use `Shared/` for reusable UI and `Wrappers/` for layout wrappers. Nuxt lists component directories explicitly in [nuxt.config.ts](../nuxt.config.ts). Register new directories there and check for duplicate component names.
 - Keep local styles scoped. Check [base.css](../app/assets/css/base.css) for global imports, [custom media](../app/assets/css/media-queries/media-queries.css) for breakpoints and [wordpress.css](../app/assets/css/vendors/wordpress.css) for rendered content.
 - For production filters, test changing a filter from page two, clearing it and navigating back. Check that the page resets to one and that results and pagination agree.
+
+## Page error handling
+
+- When a page needs the initial response to render, destructure `data` and `error` from `await useFetch(...)`. Call [`usePageFetchError(error)`](../app/composables/usePageFetchError.ts) immediately afterwards, before reading the data or setting SEO metadata. Pass the ref itself.
+- Return HTTP 404 from the detail endpoint when a record is missing. The helper throws a fatal Nuxt error using `error.value.status`, with 500 as the fallback. A successful empty list is a valid result.
+- Keep visitor-facing messages in [the Dutch locale](../i18n/locales/nl.json). The [error page](../app/error.vue) distinguishes 404 from other failures and uses `clearError({ redirect: '/' })` to return home. Keep upstream error details out of the UI.
+- The helper checks the error once. Handle later filter, pagination and refresh failures where the request runs. Keep failures in optional widgets and form submissions local to the component.
+- Check a missing record on direct load and client navigation. Verify the HTTP status on direct load, the Dutch message in both cases and recovery via the homepage link. Also check a 500 response and a successful page load.
