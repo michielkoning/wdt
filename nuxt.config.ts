@@ -104,9 +104,6 @@ export default defineNuxtConfig({
   nitro: {
 
     prerender: {
-      // Space out WordPress requests to avoid rate limits during builds.
-      concurrency: 1,
-      interval: 500,
       crawlLinks: false,
       routes: ['/feeds/shows.xml'],
     },
@@ -210,10 +207,13 @@ export default defineNuxtConfig({
             .catch(error => error.data)
           const totalPages = Number(response.headers.get('X-WP-TotalPages'))
 
-          const routes = response._data.map(({ link }: { link: string }) => {
-            const { pathname } = new URL(link, baseUrl)
-            return type === 'posts' && !pathname.startsWith('/nieuws/') ? `/nieuws${pathname}` : pathname
-          })
+          let suffix = '/'
+
+          if (type === 'posts') {
+            suffix = `/nieuws/`
+          }
+
+          const routes = response._data.map((r: { link: string }) => r.link.replace(baseUrl, suffix))
 
           const prerenderedRouters = routes.filter((r: string) => {
             const excludeUrls = [
