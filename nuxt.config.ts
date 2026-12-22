@@ -104,6 +104,9 @@ export default defineNuxtConfig({
   nitro: {
 
     prerender: {
+      // Space out WordPress requests to avoid rate limits during builds.
+      concurrency: 1,
+      interval: 500,
       crawlLinks: false,
       routes: ['/feeds/shows.xml'],
     },
