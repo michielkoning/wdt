@@ -8,9 +8,11 @@ definePageMeta({
   },
 })
 
-const { data } = await useFetch('/api/pages/details', {
+const { data, error } = await useFetch('/api/pages/details', {
   query: { slug: 'home' },
 })
+
+usePageFetchError(error)
 
 useSeo({
   title: data.value?.title,

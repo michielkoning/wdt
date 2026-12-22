@@ -14,11 +14,13 @@ definePageMeta({
 
 const route = useRoute()
 
-const { data } = await useFetch('/api/pages/details', {
+const { data, error } = await useFetch('/api/pages/details', {
   query: {
     slug: route.params.slug,
   },
 })
+
+usePageFetchError(error)
 
 useSeo({
   title: data.value?.title,
