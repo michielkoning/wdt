@@ -11,6 +11,12 @@ The site uses Nuxt, Vue, and TypeScript. WordPress supplies the content through 
 - `server/schemas/` and `shared/schemas/` contain the WordPress payload and API response schemas.
 - `server/routes/` contains the show feed and the JSON Schema document used by the OpenAPI spec.
 
+## CSS build warnings
+
+Nuxt 4.7.1 sets Vite’s deprecated `css.devSourcemap` option for the client and server. The `nuxt-css-sourcemap` Vite plugin maps it to `dev.sourcemap.css`. Remove the plugin when the Nuxt builder stops setting the old option.
+
+Lightning CSS warns about `:target-current` in the carousel markers and scroll navigation from `@m11g/library` 0.0.45. The selectors remain in the built CSS so supporting browsers can highlight the current item. After upgrading the library or minifier, run `pnpm build` and check gallery navigation and the history page before retiring this note.
+
 ## Local development
 
 Use pnpm and a Node.js release supported by the installed version of Nuxt.
