@@ -18,7 +18,7 @@ export default defineCachedEventHandler(async (event) => {
     slug: query.data.slug,
     image: true,
     type: 'posts',
-    fields: ['title', 'content', 'date'],
+    fields: ['title', 'content', 'excerpt', 'date'],
   })
 
   const response = await $fetch(url)
