@@ -5,8 +5,10 @@ import type { NuxtError } from '#app'
 const props = defineProps<{ error: NuxtError }>()
 const { t } = useI18n()
 
-const status = computed(() => props.error.status ?? props.error.statusCode ?? 500)
-const title = computed(() => status.value === 404 ? t('pageNotFound') : t('pageLoadError'))
+const title = computed(() => {
+  const status = props.error.status ?? props.error.statusCode
+  return status === 404 ? t('pageNotFound') : t('pageLoadError')
+})
 
 useSeoMeta({
   title,
@@ -18,13 +20,16 @@ useSeoMeta({
   <main>
     <block-wrapper>
       <center-wrapper>
-        <h1>{{ status }} – {{ title }}</h1>
+        <h1>{{ title }}</h1>
         <a
           href="/"
           @click.prevent="clearError({ redirect: '/' })"
         >
           {{ $t('goToHomepage') }}
         </a>
+        <dev-only>
+          <pre>{{ error }}</pre>
+        </dev-only>
       </center-wrapper>
     </block-wrapper>
   </main>
