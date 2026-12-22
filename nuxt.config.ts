@@ -207,13 +207,10 @@ export default defineNuxtConfig({
             .catch(error => error.data)
           const totalPages = Number(response.headers.get('X-WP-TotalPages'))
 
-          let suffix = '/'
-
-          if (type === 'posts') {
-            suffix = `/nieuws/`
-          }
-
-          const routes = response._data.map((r: { link: string }) => r.link.replace(baseUrl, suffix))
+          const routes = response._data.map(({ link }: { link: string }) => {
+            const { pathname } = new URL(link, baseUrl)
+            return type === 'posts' && !pathname.startsWith('/nieuws/') ? `/nieuws${pathname}` : pathname
+          })
 
           const prerenderedRouters = routes.filter((r: string) => {
             const excludeUrls = [
