@@ -1,11 +1,15 @@
 <script lang="ts" setup>
 import { AppButton, ClickableWrapper } from '@m11g/library'
 
-const { data } = await useFetch('/api/upcomingShow')
+const { data } = await useFetch('/api/shows/overview', {
+  query: { upcoming: true, pageSize: 1 },
+})
+
+const show = computed(() => data.value?.items[0])
 </script>
 
 <template>
-  <center-wrapper v-if="data">
+  <center-wrapper v-if="show">
     <block-wrapper>
       <h1>{{ $t('nextShow') }}</h1>
       <clickable-wrapper
@@ -13,15 +17,15 @@ const { data } = await useFetch('/api/upcomingShow')
         :to="$localePath({
           name: 'show',
           params: {
-            slug: data.slug,
+            slug: show.slug,
           },
         })"
       >
         <div class="upcoming-show">
           <image-card
-            v-if="data.image"
-            :image="data.image"
-            :banner="data.banner"
+            v-if="show.image"
+            :image="show.image"
+            :banner="show.banner"
             sizes="(min-width: 768px) min(365px, calc(33vw - 15px)), calc(100vw - 35px)"
           />
 
@@ -31,19 +35,21 @@ const { data } = await useFetch('/api/upcomingShow')
                 :to="{
                   name: 'show',
                   params: {
-                    slug: data.slug,
+                    slug: show.slug,
                   },
                 }"
               >
-                {{ data.title }}
+                {{ show.title }}
               </nuxt-link-locale>
             </h2>
-            <div v-html="data.excerpt" />
+            <p>
+              {{ show.excerpt }}
+            </p>
             <app-button
               :to="$localeRoute({
                 name: 'show',
                 params: {
-                  slug: data.slug,
+                  slug: show.slug,
                 },
               })"
               :title="$t('readMore')"

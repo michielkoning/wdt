@@ -22,7 +22,7 @@ const { values, handleSubmit, errors } = useForm({
 
 const { start, finish } = useLoadingIndicator()
 
-const { execute, status } = await useFetch('/api/add-comment', {
+const { execute, status } = await useFetch('/api/comments/add', {
   method: 'POST',
   immediate: false,
   watch: false,

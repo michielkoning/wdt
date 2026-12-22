@@ -1,8 +1,10 @@
 <script lang="ts" setup>
 import { AppButton, AppDialog, CenterWrapper } from '@m11g/library'
+import { SlugSchema } from '~~/shared/schemas/SlugSchema'
 
 definePageMeta({
   name: 'show',
+  validate: route => SlugSchema.safeParse(route.params.slug).success,
   i18n: {
     paths: {
       nl: '/voorstellingen/[slug]',
@@ -12,7 +14,7 @@ definePageMeta({
 
 const route = useRoute()
 
-const { data, error } = await useFetch('/api/show', {
+const { data, error } = await useFetch('/api/shows/details', {
   query: {
     slug: route.params.slug,
   },
@@ -50,6 +52,8 @@ useSeo({
   title: data.value?.title,
   description: data.value?.excerpt,
   image: data.value?.image,
+  publishedAt: data.value?.publishedAt,
+  modifiedAt: data.value?.modifiedAt,
 })
 </script>
 
@@ -75,7 +79,9 @@ useSeo({
           <div
             class="meta"
           >
-            <div v-html="data.excerpt" />
+            <p>
+              {{ data.excerpt }}
+            </p>
             <dl>
               <template v-if="directors.length">
                 <dt>{{ $t('directors', directors.length) }}</dt>

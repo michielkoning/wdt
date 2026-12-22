@@ -1,24 +1,19 @@
-import { safeParse, z } from 'zod'
-import { PageSchema } from '../schemas/PageSchema'
+import { z } from 'zod'
+import { PageSchema } from '~~/server/schemas/PageSchema'
+import { SlugSchema } from '~~/shared/schemas/SlugSchema'
 
 const querySchema = z.object({
-  slug: z.string(),
+  slug: SlugSchema,
 })
 
 export default defineCachedEventHandler(async (event): Promise<Page> => {
-  const query = await getValidatedQuery(event, input => safeParse(querySchema, input))
-
-  if (!query.success) {
-    throw createError({
-      message: z.prettifyError(query.error),
-    })
-  }
+  const { slug } = await getValidatedQuery(event, querySchema.parse)
 
   const url = getUrl({
-    slug: query.data.slug,
+    slug,
     image: true,
     type: 'pages',
-    fields: ['title', 'content', 'acf', 'excerpt'],
+    fields: ['date_gmt', 'modified_gmt', 'title', 'content', 'acf', 'excerpt'],
   })
 
   const response = await $fetch(url)
@@ -26,6 +21,7 @@ export default defineCachedEventHandler(async (event): Promise<Page> => {
   const data = parseData(response, PageSchema)
   if (!data) {
     throw createError({
+      statusCode: 404,
       message: 'Not found',
     })
   }

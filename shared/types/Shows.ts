@@ -1,14 +1,9 @@
 type ShowBase = {
-  id: number
-  title: string
-  excerpt: string
   dates: string[]
-  image?: Image
   banner?: Image
 }
 
-export type Show = ShowBase & {
-  content: string
+export type Show = ContentDetail & ShowBase & {
   directors: Taxonomy[]
   authors: Taxonomy[]
   gallery: Image[]
@@ -17,14 +12,9 @@ export type Show = ShowBase & {
   acts: Act[]
 }
 
-export type ShowListItem = ShowBase & {
+export type ShowListItem = ContentListItem & ShowBase & Pick<PublicationDates, 'publishedAt'> & {
   link: string
-  slug: string
-  publishedAt: string
   acts: string[]
 }
 
-export type ShowList = {
-  items: ShowListItem[]
-  totalPages: number
-}
+export type ShowList = PaginatedList<ShowListItem>

@@ -1,33 +1,12 @@
 import { z } from 'zod'
-import { ImageSchema } from '~~/shared/schemas/ImageSchema'
+import { listItemFields, paginationFields } from '~~/server/schemas/ContentFields'
 
-export const PostsSchema = z.object({
-  totalPages: z.coerce.number(),
+export const PostsSchema: z.ZodType<PostList> = z.object({
+  ...paginationFields,
   items: z.array(
     z.object({
-      id: z.number(),
-      title: z.object({
-        rendered: z.string(),
-      }),
-      excerpt: z.object({
-        rendered: z.string(),
-      }),
+      ...listItemFields,
       date: z.string(),
-      slug: z.string(),
-      _embedded: z.object({
-        'wp:featuredmedia': z.array(ImageSchema).default([]),
-      }).default({
-        'wp:featuredmedia': [],
-      }),
-    }),
-  ).transform(val => val.map((item) => {
-    return {
-      id: item.id,
-      slug: item.slug,
-      date: item.date,
-      excerpt: item.excerpt.rendered,
-      title: item.title.rendered,
-      image: getFeaturedImage(item._embedded['wp:featuredmedia']),
-    }
-  })),
+    }).transform(({ _embedded, ...item }) => ({ ...item, image: _embedded })),
+  ),
 })

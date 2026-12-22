@@ -24,7 +24,7 @@ const imageSizes = computed(() => {
 const route = useRoute()
 const page = computed(() => route.query.page)
 
-const { data } = await useFetch('/api/posts', {
+const { data } = await useFetch('/api/posts/overview', {
   query: {
     pageSize: props.variant === 'all' ? 6 : 3,
     page,

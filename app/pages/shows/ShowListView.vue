@@ -44,7 +44,7 @@ useSeo({
 
 const { start, finish } = useLoadingIndicator()
 
-const { data, error, execute } = await useFetch('/api/shows', {
+const { data, error, execute } = await useFetch('/api/shows/overview', {
   query: {
     page,
     search,

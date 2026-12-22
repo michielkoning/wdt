@@ -18,7 +18,7 @@ export default () => {
     description: `List all upcoming WDT Toneel productions, ordered by their next performance. Use this tool when someone asks what's playing, what's coming up or when they can attend a show. Display future performance dates only.
 ${showFormat}`,
     annotations: { readOnlyHint: true },
-    execute: (query, { signal }) => $fetch('/api/shows', {
+    execute: (query, { signal }) => $fetch('/api/shows/overview', {
       query: {
         ...query,
         upcoming: true,
@@ -38,20 +38,20 @@ ${showFormat}`,
       directors: z.array(z.int().positive()).optional().describe('Director IDs from get_directors.'),
       authors: z.array(z.int().positive()).optional().describe('Author IDs from get_authors.'),
     }),
-    execute: (query, { signal }) => $fetch('/api/shows', { query, signal }),
+    execute: (query, { signal }) => $fetch('/api/shows/overview', { query, signal }),
   }))
 
   useAgentTool(defineAgentTool({
     name: 'get_directors',
     description: 'List WDT Toneel directors. Match a director by name (title) and pass their ID (value) in the directors array of get_shows.',
     annotations: { readOnlyHint: true },
-    execute: (_, { signal }) => $fetch('/api/taxonomy', { query: { type: 'directors' }, signal }),
+    execute: (_, { signal }) => $fetch('/api/taxonomy/overview', { query: { type: 'directors' }, signal }),
   }))
 
   useAgentTool(defineAgentTool({
     name: 'get_authors',
     description: 'List authors of WDT Toneel productions. Match an author by name (title) and pass their ID (value) in the authors array of get_shows.',
     annotations: { readOnlyHint: true },
-    execute: (_, { signal }) => $fetch('/api/taxonomy', { query: { type: 'authors' }, signal }),
+    execute: (_, { signal }) => $fetch('/api/taxonomy/overview', { query: { type: 'authors' }, signal }),
   }))
 }

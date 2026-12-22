@@ -1,6 +1,6 @@
 import z from 'zod'
 
-export const parseData = <T extends z.ZodTypeAny>(data: unknown, schema: T) => {
+export const parseData = <T>(data: unknown, schema: z.ZodType<T>) => {
   const parsed = schema.safeParse(data)
 
   if (!parsed.success) {
@@ -9,5 +9,5 @@ export const parseData = <T extends z.ZodTypeAny>(data: unknown, schema: T) => {
     })
   }
 
-  return parsed.data as z.infer<T>
+  return parsed.data
 }

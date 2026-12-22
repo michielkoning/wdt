@@ -1,33 +1,9 @@
 <script lang="ts" setup>
-// const { data } = await useFetch('/api/activities')
-
 import { CenterWrapper } from '@m11g/library'
 
-const data: Activity[] = [{
-  date: '2026-11-12',
-  title: 'Algemene leden vergadering',
-  id: 0,
-  slug: '/',
-  type: 'post',
-}, {
-  date: '2026-12-10',
-  title: 'Presentatie montagetheater',
-  id: 2,
-  slug: '/',
-  type: 'show',
-}, {
-  date: '2026-12-10',
-  title: 'Voorstelling korte productie',
-  id: 4,
-  slug: '/',
-  type: 'show',
-}, {
-  date: '2026-12-11',
-  title: 'Voorstelling korte productie',
-  id: 5,
-  slug: '/',
-  type: 'show',
-}]
+const { data } = await useFetch('/api/activities/overview', {
+  query: { upcoming: true },
+})
 </script>
 
 <template>
@@ -40,7 +16,7 @@ const data: Activity[] = [{
       <ul v-if="data.length">
         <li
           v-for="item in data"
-          :key="item.date"
+          :key="item.id"
         >
           <nuxt-time
             class="date"
