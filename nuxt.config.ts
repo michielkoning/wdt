@@ -1,5 +1,3 @@
-import { ofetch } from 'ofetch'
-
 const site = {
   title: 'WDT Toneel',
   email: 'info@wdttoneel.nl',
@@ -174,77 +172,6 @@ export default defineNuxtConfig({
     },
   },
   telemetry: false,
-  hooks: {
-    async 'prerender:routes'(ctx: { routes: Set<string> }) {
-      const defaultRoutes = [
-        '/',
-        '/nieuws',
-        '/voorstellingen',
-        '/over-wdt',
-        '/geschiedenis',
-      ]
-
-      defaultRoutes.forEach((r: string) => {
-        ctx.routes.add(r)
-      })
-
-      const baseUrl = process.env.NUXT_API_URL
-      if (!baseUrl) {
-        throw new Error('NUXT_API_URL is required to prerender WordPress routes')
-      }
-
-      const fetchPagesByType = async (type: string) => {
-        const PAGESIZE = 20
-        let hasNextPage = true
-        let page = 1
-
-        while (hasNextPage) {
-          const apiUrl = `${baseUrl}wp-json/wp/v2/${type}/?_fields[]=link&per_page=${PAGESIZE}&page=${[
-            page,
-          ]}&status=publish`
-          const response = await ofetch
-            .raw(apiUrl)
-            .catch(error => error.data)
-          const totalPages = Number(response.headers.get('X-WP-TotalPages'))
-
-          let suffix = '/'
-
-          if (type === 'posts') {
-            suffix = `/nieuws/`
-          }
-
-          const routes = response._data.map((r: { link: string }) => r.link.replace(site.url, suffix))
-
-          const prerenderedRouters = routes.filter((r: string) => {
-            const excludeUrls = [
-              '/geschiedenis/2021-2030/',
-              '/geschiedenis/1981-2008/',
-              '/geschiedenis/1946-1980/',
-              '/geschiedenis/1908-1941/',
-              '/voorstellingen/vijfmaal-verrassend/de-heldentenor/',
-              '/voorstellingen/vijfmaal-verrassend/een-lichte-lunch/',
-              '/voorstellingen/vijfmaal-verrassend/puntgaaf/',
-              '/voorstellingen/vijfmaal-verrassend/wat-jij-niet-allemaal-weet/',
-            ]
-            return !excludeUrls.includes(r)
-          })
-
-          prerenderedRouters.forEach((r: string) => {
-            ctx.routes.add(r)
-          })
-
-          if (page >= totalPages) {
-            hasNextPage = false
-          }
-
-          page = page + 1
-        }
-      }
-      await fetchPagesByType('posts')
-      await fetchPagesByType('pages')
-      await fetchPagesByType('shows')
-    },
-  },
   eslint: {
     config: {
       stylistic: true,

@@ -17,7 +17,7 @@
   "devDependencies": {
     "@iconify-json/solar": "^1.2.18",
     "@iconify-json/streamline-logos": "^1.2.0",
-    "@nuxt/devtools": "^4.3.0",
+    "@nuxt/devtools": "^4.4.0",
     "@nuxt/eslint": "^1.17.0",
     "@nuxt/fonts": "^1.2.2",
     "@nuxt/icon": "^2.6.5",
@@ -25,8 +25,8 @@
     "@nuxtjs/i18n": "^10.8.0",
     "@nuxtjs/stylelint-module": "^5.2.1",
     "@stylistic/stylelint-config": "^5.0.0",
-    "eslint": "^10.16.0",
-    "eslint-plugin-vue": "^10.13.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-vue": "^10.14.0",
     "nuxt": "^4.7.1",
     "postcss-custom-media-generator": "^1.1.0",
     "postcss-html": "^2.0.1",
@@ -44,18 +44,18 @@
     "typescript": "^6.0.3",
     "vite-plugin-eslint2": "^6.0.0",
     "vue-router": "^5.4.0",
-    "vue-tsc": "^3.4.0"
+    "vue-tsc": "^3.4.4"
   },
   "dependencies": {
-    "@m11g/library": "^0.0.45",
-    "@netlify/blobs": "^11.1.12",
+    "@m11g/library": "^0.0.55",
+    "@netlify/blobs": "^11.1.15",
     "@vee-validate/i18n": "^4.15.1",
     "@vee-validate/nuxt": "^4.15.1",
     "@vee-validate/zod": "^4.15.1",
     "@vite-pwa/nuxt": "^2.0.5",
     "feed": "^6.0.0",
-    "vue": "^3.5.47",
-    "vue-router": "^5.6.1",
+    "vue": "^3.5.48",
+    "vue-router": "^5.7.6",
     "zod": "^4.6.7"
   }
 }
