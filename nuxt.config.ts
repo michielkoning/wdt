@@ -124,6 +124,9 @@ export default defineNuxtConfig({
 
   },
   vite: {
+    build: {
+      cssTarget: false,
+    },
     optimizeDeps: {
       include: [
         // '@unhead/schema-org/vue',
