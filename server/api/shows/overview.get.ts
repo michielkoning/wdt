@@ -28,6 +28,8 @@ export default defineCachedEventHandler(async (event): Promise<ShowList> => {
     image: true,
     type: 'shows',
     upcoming: query.upcoming,
+    orderby: 'premiere_date',
+    order: query.upcoming ? 'asc' : 'desc',
     parent: 0,
     fields: ['title', 'slug', 'excerpt', 'date_gmt', 'acf', 'link'],
   })

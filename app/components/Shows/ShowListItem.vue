@@ -17,6 +17,13 @@ const directorNames = computed(() => {
 const authorNames = computed(() => {
   return props.authors.map(item => item.title)
 })
+
+const premiereDate = computed(() => {
+  if (!props.dates.length) {
+    return undefined
+  }
+  return props.dates[0]
+})
 </script>
 
 <template>
@@ -48,7 +55,7 @@ const authorNames = computed(() => {
         </nuxt-link-locale>
       </h3>
 
-      <dl>
+      <dl v-if="directorNames.length || authorNames.length || premiereDate">
         <template v-if="directorNames.length">
           <dt>{{ $t('directors', directorNames.length) }}</dt>
           <dd>{{ directorNames.join(', ') }}</dd>
@@ -57,6 +64,19 @@ const authorNames = computed(() => {
         <template v-if="authorNames.length">
           <dt>{{ $t('authors', authorNames.length) }}</dt>
           <dd>{{ authorNames.join(', ') }}</dd>
+        </template>
+
+        <template v-if="premiereDate">
+          <dt>{{ $t('premiere') }}</dt>
+          <dd>
+            <nuxt-time
+              class="date"
+              :datetime="new Date(premiereDate)"
+              year="numeric"
+              month="long"
+              day="numeric"
+            />
+          </dd>
         </template>
       </dl>
       <template v-if="acts.length">
