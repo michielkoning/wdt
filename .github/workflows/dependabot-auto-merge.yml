@@ -1,0 +1,43 @@
+name: Auto-merge Dependabot updates
+
+# Netlify posts a commit status. Run from main without checking out PR code.
+on: status
+
+permissions:
+  contents: write
+  pull-requests: read
+  checks: read
+  statuses: read
+
+jobs:
+  merge:
+    if: >-
+      github.event.context == 'netlify/wdttoneel/deploy-preview' &&
+      github.event.state == 'success' &&
+      github.event.sender.login == 'netlify[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      SHA: ${{ github.event.sha }}
+    steps:
+      - name: Squash the minor-and-patch group after all checks pass
+        shell: bash
+        run: |
+          pr=$(gh api "repos/$GH_REPO/commits/$SHA/pulls" | jq -r '
+            .[] | select(
+              .state == "open" and .draft == false and
+              .user.login == "dependabot[bot]" and .base.ref == "main" and
+              .head.repo.full_name == env.GH_REPO and .head.sha == env.SHA and
+              (.head.ref | startswith("dependabot/npm_and_yarn/minor-and-patch-"))
+            ) | .number')
+          [[ -n "$pr" ]] || exit 0
+
+          # Leave branches with manual changes for review.
+          gh api "repos/$GH_REPO/pulls/$pr/commits" | jq -e '
+            length == 1 and .[0].sha == env.SHA and
+            .[0].author.login == "dependabot[bot]" and .[0].commit.verification.verified'
+
+          gh pr checks "$pr" --watch --fail-fast
+          gh pr merge "$pr" --squash --match-head-commit "$SHA"
