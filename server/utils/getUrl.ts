@@ -49,7 +49,7 @@ export const getUrl = ({
   date?: string
   dateBefore?: Date
   dateAfter?: Date
-  orderby?: 'menu_order' | 'title'
+  orderby?: 'menu_order' | 'premiere_date' | 'title'
   order?: 'asc' | 'desc'
   locale?: string
   upcoming?: boolean

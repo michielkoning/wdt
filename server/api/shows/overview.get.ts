@@ -30,6 +30,8 @@ export default defineCachedEventHandler(async (event): Promise<ShowList> => {
     upcoming: query.upcoming,
     parent: 0,
     fields: ['title', 'slug', 'excerpt', 'date_gmt', 'acf', 'link'],
+    orderby: 'premiere_date',
+    order: query.upcoming ? 'asc' : 'desc',
   })
 
   const response = await $fetch.raw(url)
