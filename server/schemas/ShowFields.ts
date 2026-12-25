@@ -1,5 +1,25 @@
 import { z } from 'zod'
+import { featuredMediaFields } from '~~/server/schemas/ContentFields'
 import { acfImageSchema } from '~~/server/schemas/ImageSchema'
+import { termFields } from '~~/server/schemas/TaxonomySchema'
+
+const credits: z.ZodType<Pick<Show, 'directors' | 'authors'>> = z.array(
+  z.array(z.object({
+    ...termFields,
+    taxonomy: z.literal(['director', 'author']),
+  })),
+).transform((groups) => {
+  const terms = groups.flat()
+  return {
+    directors: terms.filter(term => term.taxonomy === 'director').map(toTaxonomy),
+    authors: terms.filter(term => term.taxonomy === 'author').map(toTaxonomy),
+  }
+})
+
+export const showEmbeddedFields = {
+  ...featuredMediaFields,
+  'wp:term': credits.prefault([]),
+}
 
 const author: z.ZodType<Taxonomy> = z.object({
   term_id: z.number(),

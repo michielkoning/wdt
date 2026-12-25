@@ -5,9 +5,17 @@ const props = defineProps<ShowListItem>()
 
 const imageViewTransitioName = computed(() => {
   if (props.image) {
-    return `image-${props.image.id}`
+    return `image-${props.id}`
   }
   return 'none'
+})
+
+const directorNames = computed(() => {
+  return props.directors.map(item => item.title)
+})
+
+const authorNames = computed(() => {
+  return props.authors.map(item => item.title)
 })
 </script>
 
@@ -19,31 +27,50 @@ const imageViewTransitioName = computed(() => {
         slug: slug,
       },
     })"
+    class="item"
   >
     <image-card
       class="image-wrapper"
       :image="image"
       sizes="(min-width: 955px) min(265px, calc(25vw - 25px)), (min-width: 720px) calc(33vw - 25px), (min-width: 430px) calc(50vw - 25px), calc(100vw - 35px)"
     />
+    <div>
+      <h3>
+        <nuxt-link-locale
+          :to="{
+            name: 'show',
+            params: {
+              slug: slug,
+            },
+          }"
+        >
+          {{ title }}
+        </nuxt-link-locale>
+      </h3>
 
-    <nuxt-link-locale
-      :to="{
-        name: 'show',
-        params: {
-          slug: slug,
-        },
-      }"
-    >
-      {{ title }}
-    </nuxt-link-locale>
-    <ul v-if="acts">
-      <li
-        v-for="act in acts"
-        :key="act"
-      >
-        {{ act }}
-      </li>
-    </ul>
+      <dl>
+        <template v-if="directorNames.length">
+          <dt>{{ $t('directors', directorNames.length) }}</dt>
+          <dd>{{ directorNames.join(', ') }}</dd>
+        </template>
+
+        <template v-if="authorNames.length">
+          <dt>{{ $t('authors', authorNames.length) }}</dt>
+          <dd>{{ authorNames.join(', ') }}</dd>
+        </template>
+      </dl>
+      <template v-if="acts.length">
+        <h4>{{ $t('acts') }}</h4>
+        <ul>
+          <li
+            v-for="act in acts"
+            :key="act"
+          >
+            {{ act }}
+          </li>
+        </ul>
+      </template>
+    </div>
   </clickable-wrapper>
 </template>
 
@@ -54,7 +81,17 @@ a {
   text-decoration: none;
 }
 
-li {
+.item {
+  display: grid;
+  grid-template-columns: 12em auto;
+  gap: var(--spacing-4);
+  padding-block: var(--spacing-4);
+  border-block-end: 1px solid var(--color-fg);
+
+  &:nth-child(odd):last-child {
+    border-block-end: 2px solid var(--color-subtle);
+  }
+
   &:hover,
   &:focus-within {
     a {
@@ -63,9 +100,17 @@ li {
   }
 }
 
+dl {
+  display: grid;
+  grid-template-columns: 6em auto;
+}
+
+dd {
+  margin: 0;
+}
+
 .image-wrapper {
   aspect-ratio: 3 / 4;
-  margin-block-end: var(--spacing-2);
   view-transition-name: v-bind(imageViewTransitioName);
   view-transition-class: image;
 

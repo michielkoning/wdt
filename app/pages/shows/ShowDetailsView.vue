@@ -43,7 +43,7 @@ useSeoMeta({
 
 const imageViewTransitioName = computed(() => {
   if (data.value?.image) {
-    return `image-${data.value.image.id}`
+    return `image-${data.value.id}`
   }
   return 'none'
 })

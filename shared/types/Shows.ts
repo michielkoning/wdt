@@ -1,11 +1,11 @@
 type ShowBase = {
   dates: string[]
   banner?: Image
+  directors: Taxonomy[]
+  authors: Taxonomy[]
 }
 
 export type Show = ContentDetail & ShowBase & {
-  directors: Taxonomy[]
-  authors: Taxonomy[]
   gallery: Image[]
   comments: ShowComment[]
   ticketsUrl?: string

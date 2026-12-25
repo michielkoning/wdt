@@ -1,8 +1,7 @@
 import { z } from 'zod'
-import { detailFields, featuredMediaFields, parsedTitle, renderedText } from '~~/server/schemas/ContentFields'
+import { detailFields, parsedTitle, renderedText } from '~~/server/schemas/ContentFields'
 import { acfImageSchema } from '~~/server/schemas/ImageSchema'
-import { showFields } from '~~/server/schemas/ShowFields'
-import { termFields } from '~~/server/schemas/TaxonomySchema'
+import { showEmbeddedFields, showFields } from '~~/server/schemas/ShowFields'
 
 const reply: z.ZodType<ShowComment> = z.object({
   id: z.number(),
@@ -11,26 +10,12 @@ const reply: z.ZodType<ShowComment> = z.object({
   date: z.string(),
 }).transform(({ author_name, ...comment }) => ({ ...comment, author: author_name }))
 
-const credits: z.ZodType<Pick<Show, 'directors' | 'authors'>> = z.array(
-  z.array(z.object({
-    ...termFields,
-    taxonomy: z.literal(['director', 'author']),
-  })),
-).transform((groups) => {
-  const terms = groups.flat()
-  return {
-    directors: terms.filter(term => term.taxonomy === 'director').map(toTaxonomy),
-    authors: terms.filter(term => term.taxonomy === 'author').map(toTaxonomy),
-  }
-})
-
 const show: z.ZodType<Show> = z.object({
   ...detailFields,
   title: parsedTitle,
   _embedded: z.object({
-    ...featuredMediaFields,
-    'wp:term': credits.prefault([]),
-    'replies': z.array(z.array(reply)).transform(groups => groups.flat()).default([]),
+    ...showEmbeddedFields,
+    replies: z.array(z.array(reply)).transform(groups => groups.flat()).default([]),
   }).prefault({}),
   acf: z.object({
     ...showFields,
