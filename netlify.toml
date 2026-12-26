@@ -53,7 +53,7 @@
       style-src 'self' 'unsafe-inline'; \
       img-src 'self' https://www.wdttoneel.nl https://test.wdttoneel.nl; \
       font-src 'self'; \
-      connect-src 'self' https://api.iconify.design https://api2.iconify.design; \
+      connect-src 'self' https://api.iconify.design https://api2.iconify.design https://www.wdttoneel.nl https://test.wdttoneel.nl; \
       media-src 'self'; \
       frame-src https://shop.ikbenaanwezig.nl; \
       frame-ancestors 'none'; \
