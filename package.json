@@ -10,8 +10,11 @@
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
     "lint": "pnpm run lint:js && pnpm run lint:css",
+    "lint:check": "pnpm run lint:js:check && pnpm run lint:css:check",
     "lint:js": "eslint . --fix",
+    "lint:js:check": "eslint .",
     "lint:css": "stylelint \"**/*.{css,vue}\" --fix",
+    "lint:css:check": "stylelint \"**/*.{css,vue}\"",
     "typecheck": "vue-tsc --build --noEmit"
   },
   "devDependencies": {
