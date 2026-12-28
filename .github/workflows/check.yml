@@ -1,4 +1,4 @@
-name: Lint
+name: Checks
 
 on: pull_request
 
@@ -6,7 +6,16 @@ permissions:
   contents: read
 
 jobs:
-  lint-check:
+  check:
+    name: ${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: lint-check
+            script: lint:check
+          - name: typecheck
+            script: typecheck
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -24,4 +33,4 @@ jobs:
           cache: true
 
       - run: pnpm install --frozen-lockfile
-      - run: pnpm run lint:check
+      - run: pnpm run ${{ matrix.script }}
