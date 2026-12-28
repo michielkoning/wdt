@@ -340,6 +340,13 @@ export default defineNuxtConfig({
           label: 'Homepage van WDT Toneel',
         },
         {
+          src: '/screenshots/shows-desktop.jpg',
+          sizes: '1440x900',
+          type: 'image/jpeg',
+          form_factor: 'wide',
+          label: 'Overzicht van voorstellingen',
+        },
+        {
           src: '/screenshots/show-desktop.jpg',
           sizes: '1440x900',
           type: 'image/jpeg',
@@ -352,6 +359,13 @@ export default defineNuxtConfig({
           type: 'image/jpeg',
           form_factor: 'narrow',
           label: 'Homepage van WDT Toneel',
+        },
+        {
+          src: '/screenshots/shows-mobile.jpg',
+          sizes: '780x1688',
+          type: 'image/jpeg',
+          form_factor: 'narrow',
+          label: 'Overzicht van voorstellingen',
         },
         {
           src: '/screenshots/show-mobile.jpg',
